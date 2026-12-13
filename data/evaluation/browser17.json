@@ -1,0 +1,208 @@
+[
+  {
+    "question": "What was the total student enrolment in Indian higher education in 2021–22?",
+    "browser": "refused",
+    "category": "fact",
+    "file": "aishe-states-enrolment.csv",
+    "columns": [
+      "Enrolment, All levels, women and men · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "How many universities were there in India in 2021–22?",
+    "browser": "correct",
+    "category": "fact",
+    "file": "aishe-states-institutions.csv",
+    "columns": [
+      "Universities · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "How many teachers were there in Indian higher education in 2021–22?",
+    "browser": "refused",
+    "category": "fact",
+    "file": "aishe-states-teachers.csv",
+    "columns": [
+      "Teachers, all teachers, women and men · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "How many female students were enrolled in India in 2021–22?",
+    "browser": "refused",
+    "category": "fact",
+    "file": "aishe-states-enrolment.csv",
+    "columns": [
+      "Enrolment, All levels, women · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "What was India's Gross Enrolment Ratio in 2021–22?",
+    "browser": "correct",
+    "category": "fact",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women and men · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "What was the total undergraduate enrolment in India in 2021–22?",
+    "browser": "correct",
+    "category": "fact",
+    "file": "aishe-states-enrolment.csv",
+    "columns": [
+      "Enrolment, Under Graduate, women and men · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "How many students were enrolled in PhD programmes in India in 2021–22?",
+    "browser": "refused",
+    "category": "fact",
+    "file": "aishe-states-enrolment.csv",
+    "columns": [
+      "Enrolment, Ph.D., women and men · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "How many universities were there in Telangana in 2021–22?",
+    "browser": "refused",
+    "category": "fact",
+    "file": "aishe-states-institutions.csv",
+    "columns": [
+      "Universities · Telangana"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "What was the total student enrolment in Andhra Pradesh in 2021–22?",
+    "browser": "refused",
+    "category": "fact",
+    "file": "aishe-states-enrolment.csv",
+    "columns": [
+      "Enrolment, All levels, women and men · Andhra Pradesh"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "What was the Gross Enrolment Ratio of Tamil Nadu in 2021–22?",
+    "browser": "correct",
+    "category": "fact",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women and men · Tamil Nadu"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "What was the Gender Parity Index of Kerala in 2021–22?",
+    "browser": "correct",
+    "category": "fact",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "Gender parity index, All categories · Kerala"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "What was the female Gross Enrolment Ratio in Telangana in 2021–22?",
+    "browser": "correct",
+    "category": "fact",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women · Telangana"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "How many people were studying in higher education across India during 2021–22?",
+    "browser": "refused",
+    "category": "fact",
+    "file": "aishe-states-enrolment.csv",
+    "columns": [
+      "Enrolment, All levels, women and men · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "How many students were there for every teacher in India in 2021–22?",
+    "browser": "refused",
+    "category": "fact",
+    "file": "aishe-ptr.csv",
+    "columns": [
+      "Pupils per teacher, all institutions, regular and distance students · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "What percentage of India's college-age population was enrolled in higher education in 2021–22?",
+    "browser": "refused",
+    "category": "fact",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women and men · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "Compare higher education student enrolment in Andhra Pradesh and Telangana in 2021–22.",
+    "browser": "refused",
+    "category": "comparison",
+    "file": "aishe-states-enrolment.csv",
+    "columns": [
+      "Enrolment, All levels, women and men · Andhra Pradesh",
+      "Enrolment, All levels, women and men · Telangana"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "Compare male and female student enrolment in India in 2021–22.",
+    "browser": "refused",
+    "category": "comparison",
+    "file": "aishe-states-enrolment.csv",
+    "columns": [
+      "Enrolment, All levels, men · All India",
+      "Enrolment, All levels, women · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ]
+  }
+]

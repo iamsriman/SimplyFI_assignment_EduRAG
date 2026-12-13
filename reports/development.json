@@ -1,0 +1,84 @@
+[
+  {
+    "question": "What was the GPI in Manipur in 2019-20?",
+    "nearest": 0.6680781841278076,
+    "answer": "Manipur · 2019-20 | Gender parity index (GPI), All categories: 1.08 index.",
+    "eligible": [
+      0.647602
+    ],
+    "ms": 9414.26
+  },
+  {
+    "question": "How many colleges did Goa have in 2018-19?",
+    "nearest": 0.8691691160202026,
+    "answer": "Goa · 2018-19 | Colleges: 57 colleges.",
+    "eligible": [
+      0.849055
+    ],
+    "ms": 92.78
+  },
+  {
+    "question": "Bihar women UG enrolment 2020-21",
+    "nearest": 0.8722997903823853,
+    "answer": "Bihar · 2020-21 | Estimated enrolment, Under Graduate, women: 911387 enrolments.",
+    "eligible": [
+      0.908268
+    ],
+    "ms": 187.74
+  },
+  {
+    "question": "Total teachers for Assam 2017-18",
+    "nearest": 0.845312774181366,
+    "answer": "Assam · 2017-18 | Teachers, women and men, all teachers: 19728 teachers.",
+    "eligible": [
+      0.913888
+    ],
+    "ms": 252.09
+  },
+  {
+    "question": "All India GER 2021-22",
+    "nearest": 0.6639024615287781,
+    "answer": "All India · 2021-22 | Gross enrolment ratio (GER), women and men, All categories: 28.4 %.",
+    "eligible": [
+      0.774886
+    ],
+    "ms": 145.03
+  },
+  {
+    "question": "How many women professors in Kerala in 2020-21?",
+    "nearest": 0.8285746574401855,
+    "answer": "Kerala · 2020-21 | Teachers, women, professors: 1991 teachers.",
+    "eligible": [
+      0.848847
+    ],
+    "ms": 64.12
+  },
+  {
+    "question": "What was the faculty salary in Assam in 2017-18?",
+    "nearest": 0.6993256211280823,
+    "answer": "I could not find this information in the provided dataset.",
+    "eligible": [],
+    "ms": 0.38
+  },
+  {
+    "question": "What was the weather in Goa in 2018-19?",
+    "nearest": 0.4811133146286011,
+    "answer": "I could not find this information in the provided dataset.",
+    "eligible": [],
+    "ms": 0.35
+  },
+  {
+    "question": "What was the GDP of Manipur in 2019-20?",
+    "nearest": 0.6025370359420776,
+    "answer": "I could not find this information in the provided dataset.",
+    "eligible": [],
+    "ms": 0.38
+  },
+  {
+    "question": "Colleges in Ladakh in 2017-18?",
+    "nearest": 0.8157665729522705,
+    "answer": "I could not find this information in the provided dataset.",
+    "eligible": [],
+    "ms": 0.38
+  }
+]

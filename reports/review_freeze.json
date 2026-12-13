@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-13T19:13:34.102272+00:00",
+  "sha256": {
+    "app.py": "bdf13809ddd3eb4c3e5423b8ca80d0c3b4e1e02312f810fa5567acf1583a0f4b",
+    "src/__init__.py": "f8504ac8d9d78741b0ad9fc2d5e1915e60fb11afba73234a2f3eedec450d6d61",
+    "src/aishe_catalog.py": "9b22c9a6ecae8d9b9231c917b266697e35f03c47332e9bf742dd322ede1c84b1",
+    "src/config.py": "4197af6b7b3d16e460b3dd830f21e6cc675a7c6542f963fb45bfbba4d11b2dfd",
+    "src/evaluation/__init__.py": "0892a66fba45898dcbaa2a3a9ba3016376cd2a2a031e3f3d8ebf9f99057d3a18",
+    "src/evaluation/benchmark.py": "c13158537573ecf219bc1251d0a26c12d5da4426400b8d6f75ad58210b4b0dd2",
+    "src/evaluation/metrics.py": "f181c0691190bb6be1db615e3caa0484c493aa8b9e3c8cd951393aafc7205819",
+    "src/evaluation/raw_review.py": "710931bfd47e3198ffdc4b6f6f21cb26adda061454f91c7299532e56d8001839",
+    "src/generation/__init__.py": "82d1afc70c8348f72ca67a9e47d8c7e3d63bf3e96c5cb35cf623cb6a8be1c348",
+    "src/generation/guardrails.py": "37fa262503c16e12b35910a216387732328e49c511be4f501bf70466a6d474fe",
+    "src/generation/providers.py": "0bab694092adb8e3e16d0c22176d97dcf17d3c4ea38b738b7fc061fdbd177598",
+    "src/ingestion/__init__.py": "5f815c9ed058c3cbc93298b0d9459484af9fccf04d431472c4fd4beb965bdbdc",
+    "src/ingestion/loader.py": "37e08b283881808054dbf02f771a4237a4adb9c650412a42c1bee1d7ac69f0bf",
+    "src/ingestion/validator.py": "1fa7ac464f2f49d7a0398831769bd7d3bde7f78dae0742ff9c4a52ab2ff2e296",
+    "src/query_processor.py": "41c02219863601eacc7699743c83c12eb6b85b5df60156796f9b9d33fa8c5d6b",
+    "src/rag_pipeline.py": "db3af20dfa4fc70832c64a3d001cdad6bedf74f80563d9f688fe68214a651a96",
+    "src/retrieval/__init__.py": "7d2e0c362179488743cfb036f15a5ab91f8b1b09197a3d823c97db40b39a6680",
+    "src/retrieval/search.py": "ad7cce55d6e97ff4c662c4699a475c5e82ebe585683f7d140131275b2859dc5e",
+    "src/retrieval/store.py": "39c2f81c00b391defc3a830785f37048903af213c2450263296649b0c9343c9e",
+    "src/statistics.py": "e42e279de6e756ba0e9d9053084d48e75012eea37446a52cfd7169b7ef60e9e0",
+    "src/ui.py": "cf54ef83b8b7dd173f96a43956aec058cade7a92c64f4e9707c87cf2e25e550a",
+    "data/raw/aishe-headline.csv": "139831d8bdcb0b650d4e9bb89847574cb2916a1e0230dfa70c67936c7e13b6e4",
+    "data/raw/aishe-ptr.csv": "d883d62a21c2aa00d8865381b92bda8ca78b4cff4aff908d24116cd36a85b105",
+    "data/raw/aishe-states-enrolment.csv": "3fe6c3b22c3ec0375d0585d0586eca28c306263f1e7ee2ab732e4fbd584cc45c",
+    "data/raw/aishe-states-ger.csv": "2e9aef66b45de63831033027a2968c6fdfdb57bc3806e8700474a6e126a0c9ea",
+    "data/raw/aishe-states-institutions.csv": "8813b124fd7375c511414af90f547cefcd3de5a0d20f84c24270b1b09b582305",
+    "data/raw/aishe-states-social.csv": "55038ef9c37fb924dd864c4d674183ceb2e4528b5786202597d78dca3eff0dc5",
+    "data/raw/aishe-states-teachers.csv": "5c8cae0abe0070bf2d19cf65ed6cb199a9fb5c26fb4a09736df487f3b312bc04"
+  }
+}

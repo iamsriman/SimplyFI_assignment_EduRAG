@@ -1,0 +1,1009 @@
+{
+  "dataset": "aishe",
+  "collection": "aishe-741de09a2d2a-512fc348",
+  "config": {
+    "schema": 3,
+    "files": {
+      "aishe-states-enrolment.csv": "3fe6c3b22c3ec0375d0585d0586eca28c306263f1e7ee2ab732e4fbd584cc45c",
+      "aishe-states-institutions.csv": "8813b124fd7375c511414af90f547cefcd3de5a0d20f84c24270b1b09b582305",
+      "aishe-states-ger.csv": "2e9aef66b45de63831033027a2968c6fdfdb57bc3806e8700474a6e126a0c9ea",
+      "aishe-states-teachers.csv": "5c8cae0abe0070bf2d19cf65ed6cb199a9fb5c26fb4a09736df487f3b312bc04",
+      "aishe-ptr.csv": "d883d62a21c2aa00d8865381b92bda8ca78b4cff4aff908d24116cd36a85b105",
+      "aishe-states-social.csv": "55038ef9c37fb924dd864c4d674183ceb2e4528b5786202597d78dca3eff0dc5",
+      "aishe-headline.csv": "139831d8bdcb0b650d4e9bb89847574cb2916a1e0230dfa70c67936c7e13b6e4"
+    },
+    "mapping": null,
+    "model": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "dimensions": 384,
+    "space": "cosine",
+    "batch": 32
+  },
+  "fingerprint": "741de09a2d2a1bbf976b34d657c614dfd4cc94b9987bf052d495a0a65c6a505d",
+  "timestamp": "2026-12-13T17:02:22.866511+00:00",
+  "chunks": 13784,
+  "chunk_hash": "bc44b7fe8f387f1e892225a1a599c883763760707717de8dc3c9ff5b1272451c",
+  "max_tokens": 256,
+  "embedding_sec": 84.61,
+  "seconds": 112.873,
+  "files": [
+    {
+      "file": "aishe-states-enrolment.csv",
+      "sha256": "3fe6c3b22c3ec0375d0585d0586eca28c306263f1e7ee2ab732e4fbd584cc45c",
+      "raw_rows": 5,
+      "columns": 1000,
+      "encoding": "UTF-8",
+      "missing_fields": 128,
+      "duplicate_rows": 0,
+      "observations": 4995,
+      "accepted": 4867,
+      "duplicates": 0,
+      "rejected": 128,
+      "conflicts": 0,
+      "missing": 128,
+      "invalid": 0,
+      "metadata_errors": 0,
+      "dates": [
+        "2017-04-01",
+        "2018-04-01",
+        "2019-04-01",
+        "2020-04-01",
+        "2021-04-01"
+      ],
+      "series": 999,
+      "source": "https://measure.thisindianlife.today/guides/aishe/#download",
+      "duplicate_series": 0,
+      "parse_seconds": 0.1703,
+      "acceptance_pct": 97.44,
+      "indicator": [
+        "Enrolment"
+      ],
+      "unit": [
+        "enrolments"
+      ],
+      "geo": [
+        "All India",
+        "Andaman & Nicobar Islands",
+        "Andhra Pradesh",
+        "Arunachal Pradesh",
+        "Assam",
+        "Bihar",
+        "Chandigarh",
+        "Chhattisgarh",
+        "Dadra & Nagar Haveli and Daman & Diu",
+        "Delhi",
+        "Goa",
+        "Gujarat",
+        "Haryana",
+        "Himachal Pradesh",
+        "Jammu & Kashmir",
+        "Jharkhand",
+        "Karnataka",
+        "Kerala",
+        "Ladakh",
+        "Lakshadweep",
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Odisha",
+        "Puducherry",
+        "Punjab",
+        "Rajasthan",
+        "Sikkim",
+        "Tamil Nadu",
+        "Telangana",
+        "Tripura",
+        "Uttar Pradesh",
+        "Uttarakhand",
+        "West Bengal"
+      ],
+      "year": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    {
+      "file": "aishe-states-institutions.csv",
+      "sha256": "8813b124fd7375c511414af90f547cefcd3de5a0d20f84c24270b1b09b582305",
+      "raw_rows": 5,
+      "columns": 72,
+      "encoding": "UTF-8",
+      "missing_fields": 5,
+      "duplicate_rows": 0,
+      "observations": 355,
+      "accepted": 350,
+      "duplicates": 0,
+      "rejected": 5,
+      "conflicts": 0,
+      "missing": 5,
+      "invalid": 0,
+      "metadata_errors": 0,
+      "dates": [
+        "2017-04-01",
+        "2018-04-01",
+        "2019-04-01",
+        "2020-04-01",
+        "2021-04-01"
+      ],
+      "series": 71,
+      "source": "https://measure.thisindianlife.today/guides/aishe/#download",
+      "duplicate_series": 0,
+      "parse_seconds": 0.0141,
+      "acceptance_pct": 98.59,
+      "indicator": [
+        "Colleges",
+        "Universities"
+      ],
+      "unit": [
+        "colleges",
+        "universities"
+      ],
+      "geo": [
+        "All India",
+        "Andaman & Nicobar Islands",
+        "Andhra Pradesh",
+        "Arunachal Pradesh",
+        "Assam",
+        "Bihar",
+        "Chandigarh",
+        "Chhattisgarh",
+        "Dadra & Nagar Haveli and Daman & Diu",
+        "Delhi",
+        "Goa",
+        "Gujarat",
+        "Haryana",
+        "Himachal Pradesh",
+        "Jammu & Kashmir",
+        "Jharkhand",
+        "Karnataka",
+        "Kerala",
+        "Ladakh",
+        "Lakshadweep",
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Odisha",
+        "Puducherry",
+        "Punjab",
+        "Rajasthan",
+        "Sikkim",
+        "Tamil Nadu",
+        "Telangana",
+        "Tripura",
+        "Uttar Pradesh",
+        "Uttarakhand",
+        "West Bengal"
+      ],
+      "year": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    {
+      "file": "aishe-states-ger.csv",
+      "sha256": "2e9aef66b45de63831033027a2968c6fdfdb57bc3806e8700474a6e126a0c9ea",
+      "raw_rows": 5,
+      "columns": 409,
+      "encoding": "UTF-8",
+      "missing_fields": 30,
+      "duplicate_rows": 0,
+      "observations": 2040,
+      "accepted": 2010,
+      "duplicates": 0,
+      "rejected": 30,
+      "conflicts": 0,
+      "missing": 30,
+      "invalid": 0,
+      "metadata_errors": 0,
+      "dates": [
+        "2017-04-01",
+        "2018-04-01",
+        "2019-04-01",
+        "2020-04-01",
+        "2021-04-01"
+      ],
+      "series": 408,
+      "source": "https://measure.thisindianlife.today/guides/aishe/#download",
+      "duplicate_series": 0,
+      "parse_seconds": 0.0686,
+      "acceptance_pct": 98.53,
+      "indicator": [
+        "GER",
+        "GPI"
+      ],
+      "unit": [
+        "%",
+        "index"
+      ],
+      "geo": [
+        "All India",
+        "Andaman & Nicobar Islands",
+        "Andhra Pradesh",
+        "Arunachal Pradesh",
+        "Assam",
+        "Bihar",
+        "Chandigarh",
+        "Chhattisgarh",
+        "Dadra & Nagar Haveli and Daman & Diu",
+        "Delhi",
+        "Goa",
+        "Gujarat",
+        "Haryana",
+        "Himachal Pradesh",
+        "Jammu & Kashmir",
+        "Jharkhand",
+        "Karnataka",
+        "Kerala",
+        "Ladakh",
+        "Lakshadweep",
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Odisha",
+        "Puducherry",
+        "Punjab",
+        "Rajasthan",
+        "Sikkim",
+        "Tamil Nadu",
+        "Telangana",
+        "Tripura",
+        "Uttar Pradesh",
+        "Uttarakhand",
+        "West Bengal"
+      ],
+      "year": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    {
+      "file": "aishe-states-teachers.csv",
+      "sha256": "5c8cae0abe0070bf2d19cf65ed6cb199a9fb5c26fb4a09736df487f3b312bc04",
+      "raw_rows": 5,
+      "columns": 778,
+      "encoding": "UTF-8",
+      "missing_fields": 61,
+      "duplicate_rows": 0,
+      "observations": 3885,
+      "accepted": 3824,
+      "duplicates": 0,
+      "rejected": 61,
+      "conflicts": 0,
+      "missing": 61,
+      "invalid": 0,
+      "metadata_errors": 0,
+      "dates": [
+        "2017-04-01",
+        "2018-04-01",
+        "2019-04-01",
+        "2020-04-01",
+        "2021-04-01"
+      ],
+      "series": 777,
+      "source": "https://measure.thisindianlife.today/guides/aishe/#download",
+      "duplicate_series": 0,
+      "parse_seconds": 0.1546,
+      "acceptance_pct": 98.43,
+      "indicator": [
+        "Teachers"
+      ],
+      "unit": [
+        "teachers"
+      ],
+      "geo": [
+        "All India",
+        "Andaman & Nicobar Islands",
+        "Andhra Pradesh",
+        "Arunachal Pradesh",
+        "Assam",
+        "Bihar",
+        "Chandigarh",
+        "Chhattisgarh",
+        "Dadra & Nagar Haveli and Daman & Diu",
+        "Delhi",
+        "Goa",
+        "Gujarat",
+        "Haryana",
+        "Himachal Pradesh",
+        "Jammu & Kashmir",
+        "Jharkhand",
+        "Karnataka",
+        "Kerala",
+        "Ladakh",
+        "Lakshadweep",
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Odisha",
+        "Puducherry",
+        "Punjab",
+        "Rajasthan",
+        "Sikkim",
+        "Tamil Nadu",
+        "Telangana",
+        "Tripura",
+        "Uttar Pradesh",
+        "Uttarakhand",
+        "West Bengal"
+      ],
+      "year": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    {
+      "file": "aishe-ptr.csv",
+      "sha256": "d883d62a21c2aa00d8865381b92bda8ca78b4cff4aff908d24116cd36a85b105",
+      "raw_rows": 5,
+      "columns": 223,
+      "encoding": "UTF-8",
+      "missing_fields": 24,
+      "duplicate_rows": 0,
+      "observations": 1110,
+      "accepted": 1086,
+      "duplicates": 0,
+      "rejected": 24,
+      "conflicts": 0,
+      "missing": 24,
+      "invalid": 0,
+      "metadata_errors": 0,
+      "dates": [
+        "2017-04-01",
+        "2018-04-01",
+        "2019-04-01",
+        "2020-04-01",
+        "2021-04-01"
+      ],
+      "series": 222,
+      "source": "https://measure.thisindianlife.today/guides/aishe/#download",
+      "duplicate_series": 0,
+      "parse_seconds": 0.0397,
+      "acceptance_pct": 97.84,
+      "indicator": [
+        "PTR"
+      ],
+      "unit": [
+        "pupils per teacher"
+      ],
+      "geo": [
+        "All India",
+        "Andaman & Nicobar Islands",
+        "Andhra Pradesh",
+        "Arunachal Pradesh",
+        "Assam",
+        "Bihar",
+        "Chandigarh",
+        "Chhattisgarh",
+        "Dadra & Nagar Haveli and Daman & Diu",
+        "Delhi",
+        "Goa",
+        "Gujarat",
+        "Haryana",
+        "Himachal Pradesh",
+        "Jammu & Kashmir",
+        "Jharkhand",
+        "Karnataka",
+        "Kerala",
+        "Ladakh",
+        "Lakshadweep",
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Odisha",
+        "Puducherry",
+        "Punjab",
+        "Rajasthan",
+        "Sikkim",
+        "Tamil Nadu",
+        "Telangana",
+        "Tripura",
+        "Uttar Pradesh",
+        "Uttarakhand",
+        "West Bengal"
+      ],
+      "year": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    {
+      "file": "aishe-states-social.csv",
+      "sha256": "55038ef9c37fb924dd864c4d674183ceb2e4528b5786202597d78dca3eff0dc5",
+      "raw_rows": 5,
+      "columns": 445,
+      "encoding": "UTF-8",
+      "missing_fields": 24,
+      "duplicate_rows": 0,
+      "observations": 2220,
+      "accepted": 1647,
+      "duplicates": 549,
+      "rejected": 24,
+      "conflicts": 0,
+      "missing": 24,
+      "invalid": 0,
+      "metadata_errors": 0,
+      "dates": [
+        "2017-04-01",
+        "2018-04-01",
+        "2019-04-01",
+        "2020-04-01",
+        "2021-04-01"
+      ],
+      "series": 444,
+      "source": "https://measure.thisindianlife.today/guides/aishe/#download",
+      "duplicate_series": 0,
+      "parse_seconds": 0.0764,
+      "acceptance_pct": 74.19,
+      "indicator": [
+        "Enrolment"
+      ],
+      "unit": [
+        "enrolments"
+      ],
+      "geo": [
+        "All India",
+        "Andaman & Nicobar Islands",
+        "Andhra Pradesh",
+        "Arunachal Pradesh",
+        "Assam",
+        "Bihar",
+        "Chandigarh",
+        "Chhattisgarh",
+        "Dadra & Nagar Haveli and Daman & Diu",
+        "Delhi",
+        "Goa",
+        "Gujarat",
+        "Haryana",
+        "Himachal Pradesh",
+        "Jammu & Kashmir",
+        "Jharkhand",
+        "Karnataka",
+        "Kerala",
+        "Ladakh",
+        "Lakshadweep",
+        "Madhya Pradesh",
+        "Maharashtra",
+        "Manipur",
+        "Meghalaya",
+        "Mizoram",
+        "Nagaland",
+        "Odisha",
+        "Puducherry",
+        "Punjab",
+        "Rajasthan",
+        "Sikkim",
+        "Tamil Nadu",
+        "Telangana",
+        "Tripura",
+        "Uttar Pradesh",
+        "Uttarakhand",
+        "West Bengal"
+      ],
+      "year": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    },
+    {
+      "file": "aishe-headline.csv",
+      "sha256": "139831d8bdcb0b650d4e9bb89847574cb2916a1e0230dfa70c67936c7e13b6e4",
+      "raw_rows": 5,
+      "columns": 8,
+      "encoding": "UTF-8",
+      "missing_fields": 0,
+      "duplicate_rows": 0,
+      "observations": 35,
+      "accepted": 0,
+      "duplicates": 35,
+      "rejected": 0,
+      "conflicts": 0,
+      "missing": 0,
+      "invalid": 0,
+      "metadata_errors": 0,
+      "dates": [
+        "2017-04-01",
+        "2018-04-01",
+        "2019-04-01",
+        "2020-04-01",
+        "2021-04-01"
+      ],
+      "series": 7,
+      "source": "https://measure.thisindianlife.today/guides/aishe/#download",
+      "duplicate_series": 0,
+      "parse_seconds": 0.003,
+      "acceptance_pct": 0.0,
+      "indicator": [
+        "Colleges",
+        "Enrolment",
+        "GER",
+        "GPI",
+        "PTR",
+        "Teachers",
+        "Universities"
+      ],
+      "unit": [
+        "%",
+        "colleges",
+        "enrolments",
+        "index",
+        "pupils per teacher",
+        "teachers",
+        "universities"
+      ],
+      "geo": [
+        "All India"
+      ],
+      "year": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22"
+      ]
+    }
+  ],
+  "totals": {
+    "raw_rows": 35,
+    "observations": 14640,
+    "accepted": 13784,
+    "duplicates": 584,
+    "rejected": 272,
+    "conflicts": 0,
+    "missing": 272,
+    "invalid": 0,
+    "metadata_errors": 0,
+    "missing_fields": 272,
+    "acceptance_pct": 94.153
+  },
+  "warnings": [
+    {
+      "id": "a2-2-203",
+      "reason": "Check large ratio",
+      "value": "102.68"
+    },
+    {
+      "id": "a2-2-204",
+      "reason": "Check large ratio",
+      "value": "108.33"
+    },
+    {
+      "id": "a2-2-360",
+      "reason": "Check large ratio",
+      "value": "4"
+    },
+    {
+      "id": "a2-2-361",
+      "reason": "Check large ratio",
+      "value": "3.2"
+    },
+    {
+      "id": "a2-3-194",
+      "reason": "Check large ratio",
+      "value": "127.95"
+    },
+    {
+      "id": "a2-3-196",
+      "reason": "Check large ratio",
+      "value": "193.93"
+    },
+    {
+      "id": "a2-3-203",
+      "reason": "Check large ratio",
+      "value": "117.64"
+    },
+    {
+      "id": "a2-3-204",
+      "reason": "Check large ratio",
+      "value": "118.18"
+    },
+    {
+      "id": "a2-3-205",
+      "reason": "Check large ratio",
+      "value": "116.66"
+    },
+    {
+      "id": "a2-3-360",
+      "reason": "Check large ratio",
+      "value": "3.52"
+    },
+    {
+      "id": "a2-3-361",
+      "reason": "Check large ratio",
+      "value": "3.81"
+    },
+    {
+      "id": "a2-4-203",
+      "reason": "Check large ratio",
+      "value": "118.08"
+    },
+    {
+      "id": "a2-4-204",
+      "reason": "Check large ratio",
+      "value": "131.96"
+    },
+    {
+      "id": "a2-4-360",
+      "reason": "Check large ratio",
+      "value": "3.46"
+    },
+    {
+      "id": "a2-4-361",
+      "reason": "Check large ratio",
+      "value": "3.65"
+    },
+    {
+      "id": "a2-5-154",
+      "reason": "Check large ratio",
+      "value": "266.66"
+    },
+    {
+      "id": "a2-5-194",
+      "reason": "Check large ratio",
+      "value": "160.12"
+    },
+    {
+      "id": "a2-5-195",
+      "reason": "Check large ratio",
+      "value": "164.51"
+    },
+    {
+      "id": "a2-5-196",
+      "reason": "Check large ratio",
+      "value": "154.97"
+    },
+    {
+      "id": "a2-5-203",
+      "reason": "Check large ratio",
+      "value": "165.42"
+    },
+    {
+      "id": "a2-5-204",
+      "reason": "Check large ratio",
+      "value": "163.93"
+    },
+    {
+      "id": "a2-5-205",
+      "reason": "Check large ratio",
+      "value": "168.18"
+    },
+    {
+      "id": "a2-5-360",
+      "reason": "Check large ratio",
+      "value": "3.48"
+    },
+    {
+      "id": "a2-5-361",
+      "reason": "Check large ratio",
+      "value": "3.68"
+    },
+    {
+      "id": "a2-6-154",
+      "reason": "Check large ratio",
+      "value": "335.4"
+    },
+    {
+      "id": "a2-6-194",
+      "reason": "Check large ratio",
+      "value": "110"
+    },
+    {
+      "id": "a2-6-195",
+      "reason": "Check large ratio",
+      "value": "101.9"
+    },
+    {
+      "id": "a2-6-196",
+      "reason": "Check large ratio",
+      "value": "119.4"
+    },
+    {
+      "id": "a2-6-203",
+      "reason": "Check large ratio",
+      "value": "241.1"
+    },
+    {
+      "id": "a2-6-204",
+      "reason": "Check large ratio",
+      "value": "206.5"
+    },
+    {
+      "id": "a2-6-205",
+      "reason": "Check large ratio",
+      "value": "304.8"
+    },
+    {
+      "id": "a2-6-358",
+      "reason": "Check large ratio",
+      "value": "14.84"
+    },
+    {
+      "id": "a2-6-360",
+      "reason": "Check large ratio",
+      "value": "6.33"
+    },
+    {
+      "id": "a2-6-361",
+      "reason": "Check large ratio",
+      "value": "5"
+    },
+    {
+      "id": "a4-2-10",
+      "reason": "Check large ratio",
+      "value": "456"
+    },
+    {
+      "id": "a4-2-34",
+      "reason": "Check large ratio",
+      "value": "106"
+    },
+    {
+      "id": "a4-2-58",
+      "reason": "Check large ratio",
+      "value": "199"
+    },
+    {
+      "id": "a4-3-10",
+      "reason": "Check large ratio",
+      "value": "467"
+    },
+    {
+      "id": "a4-3-58",
+      "reason": "Check large ratio",
+      "value": "139"
+    },
+    {
+      "id": "a4-4-58",
+      "reason": "Check large ratio",
+      "value": "125"
+    },
+    {
+      "id": "a4-5-58",
+      "reason": "Check large ratio",
+      "value": "122.76"
+    },
+    {
+      "id": "a4-6-58",
+      "reason": "Check large ratio",
+      "value": "119"
+    },
+    {
+      "id": "a0-2-8",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-11",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-26",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-62",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-80",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-89",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-134",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-170",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-173",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-254",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-278",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-281",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-296",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-386",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-413",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-416",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-440",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-470",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-548",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-575",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-578",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-605",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-620",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-629",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-647",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-713",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-755",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-764",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-767",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-782",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-794",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-818",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-836",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-845",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-848",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-872",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-917",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-926",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-929",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-944",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    },
+    {
+      "id": "a0-2-956",
+      "reason": "Gender total difference",
+      "delta": "0.01"
+    }
+  ],
+  "missing_files": []
+}

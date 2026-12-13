@@ -1,0 +1,57 @@
+[
+  {
+    "question": "In 2021–22, how many percentage points above the all-India gross enrolment ratio was Tamil Nadu? Show both rates and the difference.",
+    "status": "refused",
+    "answer": "I could not find this information in the provided dataset.",
+    "reason": "unsupported",
+    "provider": "Groq",
+    "mode": "Advanced",
+    "tokens": null,
+    "llm_ms": 0,
+    "model": "",
+    "ms": 14.14,
+    "timestamp": "2026-12-13T19:53:21.787040+00:00",
+    "citations": []
+  },
+  {
+    "question": "1. In 2021–22, how many percentage points above the all-India gross enrolment ratio was Tamil Nadu? Show both rates and the difference.",
+    "status": "refused",
+    "answer": "I could not find this information in the provided dataset.",
+    "reason": "unsupported",
+    "provider": "Groq",
+    "mode": "Advanced",
+    "tokens": null,
+    "llm_ms": 0,
+    "model": "",
+    "ms": 2.57,
+    "timestamp": "2026-12-13T19:53:21.828941+00:00",
+    "citations": []
+  },
+  {
+    "question": "Compare the gross enrolment ratio for Tamil Nadu and All India in 2021–22.",
+    "status": "supported",
+    "answer": "Tamil Nadu · 2021-22 — Gross enrolment ratio was 47%. [1]\nAll India · 2021-22 — Gross enrolment ratio was 28.4%. [2]\nDifference: 18.6 percentage points.",
+    "reason": "validation_failed",
+    "provider": "Groq",
+    "mode": "Advanced",
+    "tokens": 653,
+    "llm_ms": 899.0,
+    "method": "Deterministic recovery",
+    "model": "openai/gpt-oss-20b",
+    "validation": "rejected",
+    "limits": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-remaining-tokens": "7245",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-reset-tokens": "5.662s"
+    },
+    "ms": 903.61,
+    "timestamp": "2026-12-13T19:53:22.788229+00:00",
+    "citations": [
+      "a2-6-254",
+      "a2-6-2"
+    ]
+  }
+]

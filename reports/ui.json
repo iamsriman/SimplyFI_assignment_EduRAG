@@ -1,0 +1,67 @@
+[
+  {
+    "view": "01-chat",
+    "status": "PASS",
+    "time": "2026-12-13T17:16:58.102066+00:00"
+  },
+  {
+    "view": "02-factual",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:13.258357+00:00"
+  },
+  {
+    "view": "03-evidence",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:14.141768+00:00"
+  },
+  {
+    "view": "04-paraphrase",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:17.481181+00:00"
+  },
+  {
+    "view": "05-refusal",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:20.148143+00:00"
+  },
+  {
+    "view": "06-provider",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:21.739808+00:00"
+  },
+  {
+    "view": "07-datasets",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:23.341017+00:00"
+  },
+  {
+    "view": "08-invalid",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:24.451606+00:00"
+  },
+  {
+    "view": "09-upload",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:29.989690+00:00"
+  },
+  {
+    "view": "10-isolation",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:38.658491+00:00"
+  },
+  {
+    "view": "11-ingestion",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:43.122595+00:00"
+  },
+  {
+    "view": "12-evaluation",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:45.420126+00:00"
+  },
+  {
+    "view": "13-settings",
+    "status": "PASS",
+    "time": "2026-12-13T17:17:47.932248+00:00"
+  }
+]

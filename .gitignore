@@ -1,0 +1,11 @@
+.venv/
+.cache/
+.env*
+!.env.example
+storage/
+__pycache__/
+.pytest_cache/
+*.log
+tmp/
+*.pyc
+.ruff_cache/

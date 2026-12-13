@@ -1,0 +1,18 @@
+[theme]
+base="light"
+primaryColor="#00766C"
+backgroundColor="#FFFFFF"
+secondaryBackgroundColor="#F1F6F7"
+textColor="#162E43"
+font="sans serif"
+baseRadius="medium"
+showWidgetBorder=true
+
+[server]
+address="127.0.0.1"
+headless=true
+fileWatcherType="none"
+maxUploadSize=2
+
+[browser]
+gatherUsageStats=false

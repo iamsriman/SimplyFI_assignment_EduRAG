@@ -1,0 +1,176 @@
+[
+  {
+    "question": "Could you tell me how many female students pursued a Ph.D. in Tamil Nadu during AY 2021–2022?",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  },
+  {
+    "question": "What is the nationwide number of colleges for the survey year 2019/20?",
+    "answer": "All India · 2019-20 | Colleges: 42343 colleges.",
+    "status": "supported",
+    "filters": {
+      "year": [
+        "2019-20"
+      ],
+      "geo": [
+        "All India"
+      ],
+      "indicator": [
+        "Colleges"
+      ]
+    }
+  },
+  {
+    "question": "For 2020-21, how many universities did West Bengal report?",
+    "answer": "West Bengal · 2020-21 | Universities: 52 universities.",
+    "status": "supported",
+    "filters": {
+      "year": [
+        "2020-21"
+      ],
+      "geo": [
+        "West Bengal"
+      ],
+      "indicator": [
+        "Universities"
+      ]
+    }
+  },
+  {
+    "question": "Give me the all-India headline for estimated student enrollment in 2017-18.",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  },
+  {
+    "question": "What was the pupil to teacher ratio for regular students only in Kerala, 2020-21?",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  },
+  {
+    "question": "Teaching staff in Bihar, women versus men, 2021/22.",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  },
+  {
+    "question": "How many SC students were enrolled in higher education in Odisha in 2020-2021?",
+    "answer": "Odisha · 2020-21 | Estimated enrolment, women and men, Scheduled Castes: 170630 enrolments.",
+    "status": "supported",
+    "filters": {
+      "year": [
+        "2020-21"
+      ],
+      "geo": [
+        "Odisha"
+      ],
+      "social": [
+        "Scheduled Castes"
+      ],
+      "indicator": [
+        "Enrolment"
+      ]
+    }
+  },
+  {
+    "question": "What was the female gross enrollment ratio for ST in Karnataka in 2019-20?",
+    "answer": "Karnataka · 2019-20 | Gross enrolment ratio (GER), women, Scheduled Tribes: 21.61 %.",
+    "status": "supported",
+    "filters": {
+      "year": [
+        "2019-20"
+      ],
+      "geo": [
+        "Karnataka"
+      ],
+      "gender": [
+        "women"
+      ],
+      "social": [
+        "Scheduled Tribes"
+      ],
+      "indicator": [
+        "GER"
+      ]
+    }
+  },
+  {
+    "question": "How did enrolment in Rajasthan change from 2017-18 to 2021-22 in percentage terms?",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  },
+  {
+    "question": "Which three states had the most colleges in 2020-21?",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  },
+  {
+    "question": "Show the year-wise trend of GPI for all India.",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  },
+  {
+    "question": "Compare UG and PG enrolments in Kerala for 2020-21.",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  },
+  {
+    "question": "How many male assistant professors and lecturers were there in Gujarat in 2018-19?",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  },
+  {
+    "question": "What was the gender parity index for Scheduled Castes in Uttar Pradesh during 2021–22?",
+    "answer": "Uttar Pradesh · 2021-22 | Gender parity index (GPI), Scheduled Castes: 1.08 index.",
+    "status": "supported",
+    "filters": {
+      "year": [
+        "2021-22"
+      ],
+      "geo": [
+        "Uttar Pradesh"
+      ],
+      "social": [
+        "Scheduled Castes"
+      ],
+      "indicator": [
+        "GPI"
+      ]
+    }
+  },
+  {
+    "question": "How many higher education institutions did Assam have in 2021-22?",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  },
+  {
+    "question": "What were the tuition fees for Delhi colleges in 2018-19?",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  },
+  {
+    "question": "Female professors in Tamil Nadu in 2020-21?",
+    "answer": "Tamil Nadu · 2020-21 | Teachers, women, professors: 6208 teachers.",
+    "status": "supported",
+    "filters": {
+      "year": [
+        "2020-21"
+      ],
+      "geo": [
+        "Tamil Nadu"
+      ],
+      "gender": [
+        "women"
+      ],
+      "rank": [
+        "professors"
+      ],
+      "indicator": [
+        "Teachers"
+      ]
+    }
+  },
+  {
+    "question": "How many teachers were employed in Ladakh in 2017-18?",
+    "answer": "I could not find this information in the provided dataset.",
+    "status": "refused"
+  }
+]

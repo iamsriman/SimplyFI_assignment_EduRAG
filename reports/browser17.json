@@ -1,0 +1,1219 @@
+{
+  "timestamp": "2026-12-13T19:19:13.487494+00:00",
+  "questions_sha256": "1efb3af2d822a93c84cf2d07e304df1f4f1b369d6128c15a6ffb01a510a30532",
+  "provider": "Local extractive",
+  "total": {
+    "n": 17,
+    "correct": 17,
+    "answerable": 17,
+    "false_refusals": 0,
+    "unsupported_answers": 0,
+    "accurate_citations": 17,
+    "cited_answers": 17
+  },
+  "groups": {
+    "comparison": {
+      "n": 2,
+      "correct": 2,
+      "answerable": 2,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 2,
+      "cited_answers": 2
+    },
+    "fact": {
+      "n": 15,
+      "correct": 15,
+      "answerable": 15,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 15,
+      "cited_answers": 15
+    }
+  },
+  "cases": [
+    {
+      "question": "What was the total student enrolment in Indian higher education in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 26,
+          "label": "Enrolment, All levels, women and men · All India",
+          "date": "2021-04-01",
+          "raw": "43268181"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India reported an estimated 43268181 enrolments in 2021-22. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a0-6-26",
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 26,
+          "date": "2021-04-01",
+          "label": "Enrolment, All levels, women and men · All India",
+          "raw": "43268181",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "level": [
+            "All levels"
+          ],
+          "gender": [
+            "women and men"
+          ],
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 9416.28,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "refused",
+      "old_parser": false,
+      "old_local": "refused",
+      "old_evidence": []
+    },
+    {
+      "question": "How many universities were there in India in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 6,
+          "column": 2,
+          "label": "Universities · All India",
+          "date": "2021-04-01",
+          "raw": "1168"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India had 1168 universities in 2021-22. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a1-6-2",
+          "file": "aishe-states-institutions.csv",
+          "row": 6,
+          "column": 2,
+          "date": "2021-04-01",
+          "label": "Universities · All India",
+          "raw": "1168",
+          "unit": "universities"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "Universities"
+          ],
+          "unit": [
+            "universities"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 56.69,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "correct",
+      "old_parser": true,
+      "old_local": "supported",
+      "old_evidence": [
+        "a1-6-2"
+      ]
+    },
+    {
+      "question": "How many teachers were there in Indian higher education in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-teachers.csv",
+          "row": 6,
+          "column": 20,
+          "label": "Teachers, all teachers, women and men · All India",
+          "date": "2021-04-01",
+          "raw": "1597688"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India reported 1597688 teachers in 2021-22. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a3-6-20",
+          "file": "aishe-states-teachers.csv",
+          "row": 6,
+          "column": 20,
+          "date": "2021-04-01",
+          "label": "Teachers, all teachers, women and men · All India",
+          "raw": "1597688",
+          "unit": "teachers"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "rank": [
+            "all teachers"
+          ],
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "Teachers"
+          ],
+          "unit": [
+            "teachers"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 292.96,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "refused",
+      "old_parser": false,
+      "old_local": "refused",
+      "old_evidence": []
+    },
+    {
+      "question": "How many female students were enrolled in India in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 28,
+          "label": "Enrolment, All levels, women · All India",
+          "date": "2021-04-01",
+          "raw": "20691792"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India reported an estimated 20691792 enrolments (women) in 2021-22. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a0-6-28",
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 28,
+          "date": "2021-04-01",
+          "label": "Enrolment, All levels, women · All India",
+          "raw": "20691792",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "level": [
+            "All levels"
+          ],
+          "gender": [
+            "women"
+          ],
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 202.54,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "refused",
+      "old_parser": true,
+      "old_local": "supported",
+      "old_evidence": [
+        "a0-6-28"
+      ]
+    },
+    {
+      "question": "What was India's Gross Enrolment Ratio in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 2,
+          "label": "GER, All categories, women and men · All India",
+          "date": "2021-04-01",
+          "raw": "28.4"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India · 2021-22 — Gross enrolment ratio was 28.4%. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-6-2",
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 2,
+          "date": "2021-04-01",
+          "label": "GER, All categories, women and men · All India",
+          "raw": "28.4",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 164.06,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "correct",
+      "old_parser": true,
+      "old_local": "supported",
+      "old_evidence": [
+        "a2-6-2"
+      ]
+    },
+    {
+      "question": "What was the total undergraduate enrolment in India in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 11,
+          "label": "Enrolment, Under Graduate, women and men · All India",
+          "date": "2021-04-01",
+          "raw": "34139233"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India reported an estimated 34139233 enrolments (Under Graduate) in 2021-22. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a0-6-11",
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 11,
+          "date": "2021-04-01",
+          "label": "Enrolment, Under Graduate, women and men · All India",
+          "raw": "34139233",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "level": [
+            "Under Graduate"
+          ],
+          "gender": [
+            "women and men"
+          ],
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 95.93,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "correct",
+      "old_parser": true,
+      "old_local": "supported",
+      "old_evidence": [
+        "a0-6-11"
+      ]
+    },
+    {
+      "question": "How many students were enrolled in PhD programmes in India in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 2,
+          "label": "Enrolment, Ph.D., women and men · All India",
+          "date": "2021-04-01",
+          "raw": "212568"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India reported an estimated 212568 enrolments (Ph.D.) in 2021-22. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a0-6-2",
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 2,
+          "date": "2021-04-01",
+          "label": "Enrolment, Ph.D., women and men · All India",
+          "raw": "212568",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "level": [
+            "Ph.D."
+          ],
+          "gender": [
+            "women and men"
+          ],
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 96.91,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "refused",
+      "old_parser": false,
+      "old_local": "refused",
+      "old_evidence": []
+    },
+    {
+      "question": "How many universities were there in Telangana in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 6,
+          "column": 31,
+          "label": "Universities · Telangana",
+          "date": "2021-04-01",
+          "raw": "31"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Telangana had 31 universities in 2021-22. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a1-6-31",
+          "file": "aishe-states-institutions.csv",
+          "row": 6,
+          "column": 31,
+          "date": "2021-04-01",
+          "label": "Universities · Telangana",
+          "raw": "31",
+          "unit": "universities"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "geo": [
+            "Telangana"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "Universities"
+          ],
+          "unit": [
+            "universities"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 49.64,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "refused",
+      "old_parser": true,
+      "old_local": "supported",
+      "old_evidence": [
+        "a1-6-31"
+      ]
+    },
+    {
+      "question": "What was the total student enrolment in Andhra Pradesh in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 80,
+          "label": "Enrolment, All levels, women and men · Andhra Pradesh",
+          "date": "2021-04-01",
+          "raw": "1929159"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Andhra Pradesh reported an estimated 1929159 enrolments in 2021-22. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a0-6-80",
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 80,
+          "date": "2021-04-01",
+          "label": "Enrolment, All levels, women and men · Andhra Pradesh",
+          "raw": "1929159",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "level": [
+            "All levels"
+          ],
+          "gender": [
+            "women and men"
+          ],
+          "geo": [
+            "Andhra Pradesh"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 322.48,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "refused",
+      "old_parser": true,
+      "old_local": "supported",
+      "old_evidence": [
+        "a0-6-80"
+      ]
+    },
+    {
+      "question": "What was the Gross Enrolment Ratio of Tamil Nadu in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 254,
+          "label": "GER, All categories, women and men · Tamil Nadu",
+          "date": "2021-04-01",
+          "raw": "47"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Tamil Nadu · 2021-22 — Gross enrolment ratio was 47%. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-6-254",
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 254,
+          "date": "2021-04-01",
+          "label": "GER, All categories, women and men · Tamil Nadu",
+          "raw": "47",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Tamil Nadu"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 164.2,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "correct",
+      "old_parser": true,
+      "old_local": "supported",
+      "old_evidence": [
+        "a2-6-254"
+      ]
+    },
+    {
+      "question": "What was the Gender Parity Index of Kerala in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 354,
+          "label": "Gender parity index, All categories · Kerala",
+          "date": "2021-04-01",
+          "raw": "1.44"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Kerala · 2021-22 — Gender parity index was 1.44. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-6-354",
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 354,
+          "date": "2021-04-01",
+          "label": "Gender parity index, All categories · Kerala",
+          "raw": "1.44",
+          "unit": "index"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Kerala"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "GPI"
+          ],
+          "unit": [
+            "index"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 79.59,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "correct",
+      "old_parser": true,
+      "old_local": "supported",
+      "old_evidence": [
+        "a2-6-354"
+      ]
+    },
+    {
+      "question": "What was the female Gross Enrolment Ratio in Telangana in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 265,
+          "label": "GER, All categories, women · Telangana",
+          "date": "2021-04-01",
+          "raw": "41.6"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Telangana · 2021-22 — Gross enrolment ratio (women) was 41.6%. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-6-265",
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 265,
+          "date": "2021-04-01",
+          "label": "GER, All categories, women · Telangana",
+          "raw": "41.6",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Telangana"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 82.48,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "correct",
+      "old_parser": true,
+      "old_local": "supported",
+      "old_evidence": [
+        "a2-6-265"
+      ]
+    },
+    {
+      "question": "How many people were studying in higher education across India during 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 26,
+          "label": "Enrolment, All levels, women and men · All India",
+          "date": "2021-04-01",
+          "raw": "43268181"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India reported an estimated 43268181 enrolments in 2021-22. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a0-6-26",
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 26,
+          "date": "2021-04-01",
+          "label": "Enrolment, All levels, women and men · All India",
+          "raw": "43268181",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "level": [
+            "All levels"
+          ],
+          "gender": [
+            "women and men"
+          ],
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 318.82,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "refused",
+      "old_parser": false,
+      "old_local": "refused",
+      "old_evidence": []
+    },
+    {
+      "question": "How many students were there for every teacher in India in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-ptr.csv",
+          "row": 6,
+          "column": 2,
+          "label": "Pupils per teacher, all institutions, regular and distance students · All India",
+          "date": "2021-04-01",
+          "raw": "26"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India · 2021-22 — Pupil-teacher ratio (all institutions, regular and distance students) was 26 pupils per teacher. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a4-6-2",
+          "file": "aishe-ptr.csv",
+          "row": 6,
+          "column": 2,
+          "date": "2021-04-01",
+          "label": "Pupils per teacher, all institutions, regular and distance students · All India",
+          "raw": "26",
+          "unit": "pupils per teacher"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "scope": [
+            "all institutions"
+          ],
+          "attendance": [
+            "regular and distance students"
+          ],
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "PTR"
+          ],
+          "unit": [
+            "pupils per teacher"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 132.42,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "refused",
+      "old_parser": false,
+      "old_local": "refused",
+      "old_evidence": []
+    },
+    {
+      "question": "What percentage of India's college-age population was enrolled in higher education in 2021–22?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 2,
+          "label": "GER, All categories, women and men · All India",
+          "date": "2021-04-01",
+          "raw": "28.4"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India · 2021-22 — Gross enrolment ratio was 28.4%. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-6-2",
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 2,
+          "date": "2021-04-01",
+          "label": "GER, All categories, women and men · All India",
+          "raw": "28.4",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 164.89,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      },
+      "browser": "refused",
+      "old_parser": false,
+      "old_local": "refused",
+      "old_evidence": []
+    },
+    {
+      "question": "Compare higher education student enrolment in Andhra Pradesh and Telangana in 2021–22.",
+      "category": "comparison",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 80,
+          "label": "Enrolment, All levels, women and men · Andhra Pradesh",
+          "date": "2021-04-01",
+          "raw": "1929159"
+        },
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 890,
+          "label": "Enrolment, All levels, women and men · Telangana",
+          "date": "2021-04-01",
+          "raw": "1596680"
+        }
+      ],
+      "expected_calculation": "Difference: 332479 enrolments.",
+      "actual": "Andhra Pradesh reported an estimated 1929159 enrolments in 2021-22. [1]\nTelangana reported an estimated 1596680 enrolments in 2021-22. [2]\nDifference: 332479 enrolments.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a0-6-80",
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 80,
+          "date": "2021-04-01",
+          "label": "Enrolment, All levels, women and men · Andhra Pradesh",
+          "raw": "1929159",
+          "unit": "enrolments"
+        },
+        {
+          "id": "a0-6-890",
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 890,
+          "date": "2021-04-01",
+          "label": "Enrolment, All levels, women and men · Telangana",
+          "raw": "1596680",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "level": [
+            "All levels"
+          ],
+          "gender": [
+            "women and men"
+          ],
+          "geo": [
+            "Andhra Pradesh",
+            "Telangana"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "compare",
+        "method": "Local extraction",
+        "ms": 1.65,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      },
+      "browser": "refused",
+      "old_parser": true,
+      "old_local": "supported",
+      "old_evidence": [
+        "a0-6-80",
+        "a0-6-890"
+      ]
+    },
+    {
+      "question": "Compare male and female student enrolment in India in 2021–22.",
+      "category": "comparison",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 27,
+          "label": "Enrolment, All levels, men · All India",
+          "date": "2021-04-01",
+          "raw": "22576389"
+        },
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 28,
+          "label": "Enrolment, All levels, women · All India",
+          "date": "2021-04-01",
+          "raw": "20691792"
+        }
+      ],
+      "expected_calculation": "Difference: 1884597 enrolments.",
+      "actual": "All India reported an estimated 22576389 enrolments (men) in 2021-22. [1]\nAll India reported an estimated 20691792 enrolments (women) in 2021-22. [2]\nDifference: 1884597 enrolments.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a0-6-27",
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 27,
+          "date": "2021-04-01",
+          "label": "Enrolment, All levels, men · All India",
+          "raw": "22576389",
+          "unit": "enrolments"
+        },
+        {
+          "id": "a0-6-28",
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 28,
+          "date": "2021-04-01",
+          "label": "Enrolment, All levels, women · All India",
+          "raw": "20691792",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "level": [
+            "All levels"
+          ],
+          "gender": [
+            "men",
+            "women"
+          ],
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "compare",
+        "method": "Local extraction",
+        "ms": 1.44,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      },
+      "browser": "refused",
+      "old_parser": false,
+      "old_local": "refused",
+      "old_evidence": []
+    }
+  ]
+}

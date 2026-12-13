@@ -1,0 +1,122 @@
+[
+  {
+    "question": "How many female students were enrolled in India in 2021–22?",
+    "category": "fact",
+    "expected": "supported",
+    "expected_cells": [
+      {
+        "file": "aishe-states-enrolment.csv",
+        "row": 6,
+        "column": 28,
+        "label": "Enrolment, All levels, women · All India",
+        "date": "2021-04-01",
+        "raw": "20691792"
+      }
+    ],
+    "expected_calculation": "",
+    "actual": "All India reported an estimated 20691792 enrolments (women) in 2021-22. [1]",
+    "status": "supported",
+    "correct": true,
+    "cited": [
+      {
+        "id": "a0-6-28",
+        "file": "aishe-states-enrolment.csv",
+        "row": 6,
+        "column": 28,
+        "date": "2021-04-01",
+        "label": "Enrolment, All levels, women · All India",
+        "raw": "20691792",
+        "unit": "enrolments"
+      }
+    ],
+    "citation_ok": true,
+    "false_refusal": false,
+    "unsupported_answer": false,
+    "trace": {
+      "required": {
+        "level": [
+          "All levels"
+        ],
+        "gender": [
+          "women"
+        ],
+        "geo": [
+          "All India"
+        ],
+        "year": [
+          "2021-22"
+        ],
+        "indicator": [
+          "Enrolment"
+        ],
+        "unit": [
+          "enrolments"
+        ]
+      },
+      "operation": "",
+      "method": "Groq verified extraction",
+      "validation": "passed",
+      "ms": 12941.26,
+      "llm_ms": 1066.4,
+      "model": "openai/gpt-oss-20b",
+      "matched": 1,
+      "missing": []
+    },
+    "case": 4,
+    "client": "Streamlit AppTest",
+    "tokens": 592,
+    "limits": {
+      "x-ratelimit-limit-requests": "1000",
+      "x-ratelimit-limit-tokens": "8000",
+      "x-ratelimit-remaining-requests": "999",
+      "x-ratelimit-remaining-tokens": "7297",
+      "x-ratelimit-reset-requests": "1m26.4s",
+      "x-ratelimit-reset-tokens": "5.272s"
+    },
+    "timestamp": "2026-12-13T19:20:16.670971+00:00"
+  },
+  {
+    "timestamp": "2026-12-13T19:20:59.710034+00:00",
+    "case": 15,
+    "client": "Chrome + Streamlit",
+    "question": "What percentage of India's college-age population was enrolled in higher education in 2021–22?",
+    "actual": "All India · 2021-22 — Gross enrolment ratio was 28.4%. [1]",
+    "method": "Groq verified extraction",
+    "correct": true,
+    "sources": [
+      "Cited source [1] · aishe-states-ger.csv · Row 6"
+    ],
+    "model": "openai/gpt-oss-20b",
+    "tokens": 612,
+    "display": "school\nAll India · 2021-22 — Gross enrolment ratio was 28.4%. [1]\n\nopenai/gpt-oss-20b · Groq verified extraction · Advanced · 13,449 ms · 612 tokens\n\nkeyboard_arrow_down\n\nCited source [1] · aishe-states-ger.csv · Row 6\n\nAll India · 2021-22 | Gross enrolment ratio (GER), women and men, All categories: 28.4 %.\n\nAISHE / a2-6-2 / Column 2 / 2021-04-01\n\nGER, All categories, women and men · All India  →  28.4 %\n\nMeasure of India · AISHE\n\nSimilarity = 1 − cosine distance. Higher is closer. Ranks start at 1. Blank scores indicate an unused branch or exact lookup.\n\nkeyboard_arrow_right\n\nRetrieval explorer · 9 candidates"
+  },
+  {
+    "timestamp": "2026-12-13T19:21:08.991983+00:00",
+    "case": 17,
+    "client": "Chrome + Streamlit",
+    "question": "Compare male and female student enrolment in India in 2021–22.",
+    "actual": "All India reported an estimated 22576389 enrolments (men) in 2021-22. [1]\nAll India reported an estimated 20691792 enrolments (women) in 2021-22. [2]\nDifference: 1884597 enrolments.",
+    "method": "Deterministic recovery",
+    "correct": true,
+    "sources": [
+      "Cited source [1] · aishe-states-enrolment.csv · Row 6",
+      "Cited source [2] · aishe-states-enrolment.csv · Row 6"
+    ],
+    "model": "openai/gpt-oss-20b",
+    "tokens": 683,
+    "display": "school\nAll India reported an estimated 22576389 enrolments (men) in 2021-22. [1]\nAll India reported an estimated 20691792 enrolments (women) in 2021-22. [2]\nDifference: 1884597 enrolments.\n\nThe model response failed verification. This answer uses the exact source cells.\n\nopenai/gpt-oss-20b · Deterministic recovery · Advanced · 775 ms · 683 tokens\n\nkeyboard_arrow_down\n\nCited source [1] · aishe-states-enrolment.csv · Row 6\n\nAll India · 2021-22 | Estimated enrolment, All levels, men: 22576389 enrolments.\n\nAISHE / a0-6-27 / Column 27 / 2021-04-01\n\nEnrolment, All levels, men · All India  →  22576389 enrolments\n\nMeasure of India · AISHE\n\nSimilarity = 1 − cosine distance. Higher is closer. Ranks start at 1. Blank scores indicate an unused branch or exact lookup.\n\nkeyboard_arrow_down\n\nCited source [2] · aishe-states-enrolment.csv · Row 6\n\nAll India · 2021-22 | Estimated enrolment, All levels, women: 20691792 enrolments.\n\nAISHE / a0-6-28 / Column 28 / 2021-04-01\n\nEnrolment, All levels, women · All India  →  20691792 enrolments\n\nMeasure of India · AISHE\n\nSimilarity = 1 − cosine distance. Higher is closer. Ranks start at 1. Blank scores indicate an unused branch or exact lookup.\n\nkeyboard_arrow_right\n\nRetrieval explorer · 2 candidates"
+  },
+  {
+    "timestamp": "2026-12-13T19:21:16.083033+00:00",
+    "case": 0,
+    "client": "Chrome + Streamlit",
+    "question": "What was the tuition fee at Delhi universities in 2019-20?",
+    "actual": "I could not find this information in the provided dataset.",
+    "method": "Local guard",
+    "correct": true,
+    "sources": [],
+    "model": null,
+    "tokens": null,
+    "display": "school\nI could not find this information in the provided dataset.\n\nAdvanced · 2 ms"
+  }
+]
