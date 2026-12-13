@@ -1,0 +1,138 @@
+[
+  {
+    "question": "By what percentage was the women's gross enrolment ratio higher in Delhi than in Assam in 2019/20?",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women · Delhi",
+      "GER, All categories, women · Assam"
+    ],
+    "dates": [
+      "2019-04-01"
+    ],
+    "category": "relative",
+    "unit": "percentage points"
+  },
+  {
+    "question": "For 2019-20, how much lower in percent was female GER in Assam than in Delhi?",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women · Assam",
+      "GER, All categories, women · Delhi"
+    ],
+    "dates": [
+      "2019-04-01"
+    ],
+    "category": "relative",
+    "unit": "percentage points"
+  },
+  {
+    "question": "In 2019, how far above Assam was Delhi for female GER in percentage points?",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women · Delhi",
+      "GER, All categories, women · Assam"
+    ],
+    "dates": [
+      "2019-04-01"
+    ],
+    "category": "directed",
+    "unit": "percentage points"
+  },
+  {
+    "question": "Women's GER: Assam minus Delhi, 2019–20.",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women · Assam",
+      "GER, All categories, women · Delhi"
+    ],
+    "dates": [
+      "2019-04-01"
+    ],
+    "category": "directed",
+    "unit": "percentage points"
+  },
+  {
+    "question": "University tally from the national headline figures in 2020/21?",
+    "file": "aishe-headline.csv",
+    "columns": [
+      "Universities"
+    ],
+    "dates": [
+      "2020-04-01"
+    ],
+    "category": "fact"
+  },
+  {
+    "question": "List men studying at PhD level in Manipur year by year.",
+    "file": "aishe-states-enrolment.csv",
+    "columns": [
+      "Enrolment, Ph.D., men · Manipur"
+    ],
+    "dates": [
+      "2017-04-01",
+      "2018-04-01",
+      "2019-04-01",
+      "2020-04-01",
+      "2021-04-01"
+    ],
+    "category": "trend"
+  },
+  {
+    "question": "Provide the PTR in Jharkhand in 2017 for universities and colleges.",
+    "file": "aishe-ptr.csv",
+    "columns": [
+      "Pupils per teacher, universities and colleges, regular and distance students · Jharkhand"
+    ],
+    "dates": [
+      "2017-04-01"
+    ],
+    "category": "fact"
+  },
+  {
+    "question": "How many SC men enrolled in Rajasthan in 2018/19?",
+    "file": "aishe-states-social.csv",
+    "columns": [
+      "Enrolment, Scheduled Castes, men · Rajasthan"
+    ],
+    "dates": [
+      "2018-04-01"
+    ],
+    "category": "fact"
+  },
+  {
+    "question": "Give the top 4 states by count of professors in 2020-21.",
+    "file": "aishe-states-teachers.csv",
+    "columns": null,
+    "dates": [
+      "2020-04-01"
+    ],
+    "category": "ranking",
+    "limit": 4,
+    "series": "Teachers, professors, women and men",
+    "states_only": true
+  },
+  {
+    "question": "How many more universities did Maharashtra have than Kerala during 2018-19?",
+    "file": "aishe-states-institutions.csv",
+    "columns": [
+      "Universities · Maharashtra",
+      "Universities · Kerala"
+    ],
+    "dates": [
+      "2018-04-01"
+    ],
+    "category": "directed",
+    "unit": "universities"
+  },
+  {
+    "question": "How many universities were reported in 2018-19?",
+    "category": "ambiguous",
+    "action": "clarify",
+    "focus": "state"
+  },
+  {
+    "question": "Did hostel charges rise across Rajasthan in 2018/19?",
+    "category": "outside",
+    "action": "refused"
+  }
+]

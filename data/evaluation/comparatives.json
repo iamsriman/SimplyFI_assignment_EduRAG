@@ -1,0 +1,44 @@
+[
+  {
+    "question": "In 2021–22, how many percentage points above the all-India gross enrolment ratio was Tamil Nadu? Show both rates and the difference.",
+    "category": "directed",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women and men · Tamil Nadu",
+      "GER, All categories, women and men · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ],
+    "unit": "percentage points"
+  },
+  {
+    "question": "Compare the gross enrolment ratio for Tamil Nadu and All India in 2021–22.",
+    "category": "comparison",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women and men · Tamil Nadu",
+      "GER, All categories, women and men · All India"
+    ],
+    "dates": [
+      "2021-04-01"
+    ],
+    "unit": "percentage points"
+  },
+  {
+    "question": "How many universities did Assam report in 2019–20?",
+    "category": "fact",
+    "file": "aishe-states-institutions.csv",
+    "columns": [
+      "Universities · Assam"
+    ],
+    "dates": [
+      "2019-04-01"
+    ]
+  },
+  {
+    "question": "How much tuition did students pay in Goa during 2020–21?",
+    "category": "outside",
+    "action": "refused"
+  }
+]

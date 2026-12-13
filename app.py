@@ -3,6 +3,7 @@ import streamlit as st
 from src.config import REPORT, STORE, read
 from src.generation.providers import DEFAULTS, LOCAL, ProviderError, configured, setting
 from src.retrieval.search import MODES, Search
+from src.startup import startup
 from src.ui import chat, dashboard, datasets, monitor, settings
 
 st.set_page_config(
@@ -17,6 +18,16 @@ def index(ns, version):
 
 
 def main():
+    try:
+        aishe = startup()
+    except Exception as exc:
+        st.error(
+            "EduRAG startup failed. Check access to Hugging Face, the seven source CSVs and writable storage."
+        )
+        st.caption(type(exc).__name__)
+        if st.button("Retry startup"):
+            st.rerun()
+        return
     pages = [
         ("AI Chat", "forum", chat),
         ("Dataset Manager", "folder_open", datasets),
@@ -97,12 +108,10 @@ def main():
             "Clear chat", icon=":material/delete_sweep:", width="stretch"
         ):
             state.history[ns] = []
-    if not (STORE / ns / "manifest.json").exists():
-        st.error(
-            "Index not found. Run python -m scripts.ingest from the project folder."
-        )
+    if ns != "aishe" and not (STORE / ns / "manifest.json").exists():
+        st.error("Upload unavailable. Select AISHE or upload the dataset again.")
         return
-    info = read(STORE / ns / "manifest.json")
+    info = aishe if ns == "aishe" else read(STORE / ns / "manifest.json")
     view = next(f for title, _, f in pages if title == page)
     view(ns, info, index)
 

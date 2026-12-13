@@ -37,7 +37,7 @@ def client():
 def model(name=MODEL):
     import torch
 
-    torch.set_num_threads(3)
+    torch.set_num_threads(2)
     from sentence_transformers import CrossEncoder, SentenceTransformer
 
     cls = SentenceTransformer if name == MODEL else CrossEncoder
@@ -150,9 +150,25 @@ def open_index(ns, full=True):
     if ns == "aishe" and info["config"] != signature(raw_files()):
         raise ValueError("Inputs changed. Run ingestion.")
     gen = base / info["collection"]
+    if (
+        not gen.is_dir()
+        or gen.parent != base
+        or not info["collection"].startswith(ns + "-")
+    ):
+        raise ValueError("Invalid generation")
     if digest((gen / "chunks.json").read_bytes()) != info["chunk_hash"]:
         raise ValueError("Index metadata changed")
     docs = read(gen / "chunks.json")
+    if len(docs) != info["chunks"] or info["dataset"] != ns:
+        raise ValueError("Invalid manifest")
+    if ns == "aishe":
+        for label in ("quarantine", "records"):
+            path = gen / (label + ".json")
+            if label + "_hash" in info:
+                if digest(path.read_bytes()) != info[label + "_hash"]:
+                    raise ValueError("Damaged index sidecar")
+            elif not isinstance(read(path), list):
+                raise ValueError("Missing sidecar")
     col = client().get_collection(info["collection"], embedding_function=None)
     verify(col, docs, full)
     return info, docs, col
@@ -190,6 +206,7 @@ def _build(ns, files, mapping, progress, force):
     save(gen / "records.json", records)
     save(gen / "chunks.json", docs)
     save(gen / "quarantine.json", issues)
+    del records
     col = client().create_collection(
         name,
         embedding_function=None,
@@ -229,6 +246,8 @@ def _build(ns, files, mapping, progress, force):
         timestamp=timestamp(),
         chunks=len(docs),
         chunk_hash=digest((gen / "chunks.json").read_bytes()),
+        records_hash=digest((gen / "records.json").read_bytes()),
+        quarantine_hash=digest((gen / "quarantine.json").read_bytes()),
         max_tokens=model().max_seq_length,
         embedding_sec=round(embedding_sec, 3),
         seconds=round(perf_counter() - start, 3),

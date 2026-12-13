@@ -16,12 +16,15 @@ SOURCE = "https://measure.thisindianlife.today/guides/aishe/#download"
 REFUSE = "I could not find this information in the provided dataset."
 os.environ.update(
     ANONYMIZED_TELEMETRY="False",
-    HF_HUB_OFFLINE="1",
+)
+for key, value in dict(
     TOKENIZERS_PARALLELISM="false",
     HF_HOME=str(ROOT / ".cache/hf"),
-    OMP_NUM_THREADS="3",
+    OMP_NUM_THREADS="2",
     RAYON_NUM_THREADS="2",
-)
+    MKL_NUM_THREADS="2",
+).items():
+    os.environ.setdefault(key, value)
 
 
 def clean(x):

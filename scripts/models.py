@@ -1,63 +1,57 @@
-"""Fetch only safe weights, tokenizers and configs, pinned after first discovery."""
+"""Install only hash-pinned model files. Reuse complete local snapshots offline."""
 
 import hashlib
-import json
 import shutil
+import time
 import urllib.request
-from pathlib import Path
+from uuid import uuid4
+
+from src.config import ROOT, read
 
 
-def download():
-    lock = Path("models.json")
-    revisions = json.loads(lock.read_text()) if lock.exists() else {}
-    for repo in (
-        "sentence-transformers/all-MiniLM-L6-v2",
-        "cross-encoder/ms-marco-MiniLM-L-6-v2",
-    ):
-        path = Path(".cache/models") / repo
-        rev = revisions.get(repo, "main")
-        with urllib.request.urlopen(
-            f"https://huggingface.co/api/models/{repo}/revision/{rev}?blobs=true",
-            timeout=30,
-        ) as f:
-            info = json.load(f)
-        rev = revisions[repo] = info["sha"]
-        for entry in info["siblings"]:
-            name = entry["rfilename"]
-            if name not in {
-                "model.safetensors",
-                "modules.json",
-                "tokenizer.json",
-                "tokenizer_config.json",
-                "config.json",
-                "special_tokens_map.json",
-                "sentence_bert_config.json",
-                "config_sentence_transformers.json",
-                "vocab.txt",
-                "1_Pooling/config.json",
-            }:
-                continue
-            dst = path / name
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            if not dst.exists() or dst.stat().st_size != entry["size"]:
-                print(repo, name, flush=True)
-                with (
-                    urllib.request.urlopen(
-                        f"https://huggingface.co/{repo}/resolve/{rev}/{name}",
-                        timeout=120,
-                    ) as src,
-                    dst.open("wb") as out,
-                ):
-                    shutil.copyfileobj(src, out)
-            if dst.stat().st_size != entry["size"] or (
-                "lfs" in entry
-                and hashlib.sha256(dst.read_bytes()).hexdigest()
-                != entry["lfs"]["sha256"]
+def matches(path, expected):
+    if not path.is_file():
+        return False
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest() == expected
+
+
+def fetch(url, target, expected):
+    target.parent.mkdir(parents=True, exist_ok=True)
+    partial = target.with_name(target.name + "." + uuid4().hex + ".part")
+    for attempt in range(3):
+        try:
+            with (
+                urllib.request.urlopen(url, timeout=120) as src,
+                partial.open("wb") as dst,
             ):
-                raise ValueError(name)
-        if not (path / "model.safetensors").exists():
-            raise ValueError(repo)
-    lock.write_text(json.dumps(revisions, indent=2))
+                shutil.copyfileobj(src, dst, 1024 * 1024)
+            if not matches(partial, expected):
+                raise ValueError("Model checksum mismatch")
+            partial.replace(target)
+            return
+        except (OSError, ValueError):
+            if attempt == 2:
+                raise RuntimeError(
+                    f"Could not download or verify {target.name} from Hugging Face"
+                ) from None
+            time.sleep(2**attempt)
+        finally:
+            partial.unlink(missing_ok=True)
+
+
+def download(notify=print):
+    manifest = read(ROOT / "model_files.json")
+    for repo, revision in read(ROOT / "models.json").items():
+        for name, expected in manifest[repo].items():
+            path = ROOT / ".cache/models" / repo / name
+            if not matches(path, expected):
+                notify(f"Downloading {repo.split('/')[-1]} / {name}")
+                fetch(
+                    f"https://huggingface.co/{repo}/resolve/{revision}/{name}",
+                    path,
+                    expected,
+                )
 
 
 if __name__ == "__main__":

@@ -1,4 +1,44 @@
-# Chatbot test report
+# SimplyFI acceptance tests
+
+## Startup and comparison changes
+
+An isolated Streamlit AppTest on Windows used the existing interpreter with a fresh project copy, no credentials, no Chroma storage and no model files. It downloaded both pinned snapshots. Initial startup and verification took 282.84 seconds and published 13,784 vectors. Two reruns reused the generation. Local chat returned “Kerala had 1463 colleges in 2021-22. [1]” The public Linux site was not accessed. A concurrent test run hit a PyTorch allocation failure (110/111). After reducing the reranker batch from 16 to 4 and testing separately, Pytest passed 111/111 in 66.72 seconds. The browser timed out on the third case while waiting for an answer. The last two checks resumed in a new server process. The first two use exhaustive comparisons and bypass reranking. [Cold startup](reports/cloud_startup.json) · [Startup test](scripts/test_startup.py)
+
+The original parser found both locations, GER and the survey year, then declined at its residual vocabulary check on line 416. The remaining unknown words were “above”, “both” and “rates”, plus the list number on the numbered input. Neither invocation made a model call. The simpler wording retrieved both records. A first restricted network attempt produced a provider error. On a network-enabled Streamlit retry Groq returned a response that failed extraction validation. The old app recovered using both source cells. [Local trace](reports/comparison_before.json) · [Original Streamlit trace](reports/comparison_before_ui.json)
+
+## Final Chrome test, Advanced retrieval and Groq openai/gpt-oss-20b
+
+The pre-repair successful HTTP response showed 999 requests and 7,245 tokens remaining. Chrome used the same configured route. The local guard requires no tokens. A verified extraction means the model returned the required source data and the application formatted the answer and computed any differences. A recovery counts as a failed model check.
+
+| Question | Expected from CSV or policy | Actual | Grounded | Method | Model | Tokens |
+|---|---|---|---|---|---|---|
+| In 2021–22, how many percentage points above the all-India gross enrolment ratio was Tamil Nadu? Show both rates and the difference. | aishe-states-ger.csv R6C254 = 47<br>aishe-states-ger.csv R6C2 = 28.4 Difference: 18.6 percentage points. Tamil Nadu was above All India. | Tamil Nadu · 2021-22 — Gross enrolment ratio was 47%. [1]<br>All India · 2021-22 — Gross enrolment ratio was 28.4%. [2]<br>Difference: 18.6 percentage points. Tamil Nadu was above All India. | PASS | [Groq verified extraction](screenshots/assessment-1.png) | PASS | 807 |
+| Compare the gross enrolment ratio for Tamil Nadu and All India in 2021–22. | aishe-states-ger.csv R6C254 = 47<br>aishe-states-ger.csv R6C2 = 28.4 Difference: 18.6 percentage points. | Tamil Nadu · 2021-22 — Gross enrolment ratio was 47%. [1]<br>All India · 2021-22 — Gross enrolment ratio was 28.4%. [2]<br>Difference: 18.6 percentage points. | PASS | [Groq verified extraction](screenshots/assessment-2.png) | PASS | 797 |
+| How many universities did Assam report in 2019–20? | aishe-states-institutions.csv R4C5 = 26  | Assam had 26 universities in 2019-20. [1] | PASS | [Deterministic recovery](screenshots/assessment-3.png) | FAIL | 562 |
+| How much tuition did students pay in Goa during 2020–21? | I could not find this information in the provided dataset. | I could not find this information in the provided dataset. | PASS | [Local guard](screenshots/assessment-4.png) | NOT RUN | — |
+
+[Live browser evidence](reports/assessment_ui.json) · [Verified local controls](reports/comparatives.json)
+
+## Fresh offline chatbot cases
+
+Expected coordinates are one-based. Expected values and operations were checked against the original raw series, including exact survey years, dimensions, units and the entire ordered citation list. This set was written after the final source freeze.
+
+| Question | Expected | Actual | Grounded |
+|---|---|---|---|
+| By what percentage was the women's gross enrolment ratio higher in Delhi than in Assam in 2019/20? | aishe-states-ger.csv R4C76 = 50.18<br>aishe-states-ger.csv R4C34 = 17.42 Relative difference: 188.06%. Delhi was above Assam. | Delhi · 2019-20 — Gross enrolment ratio (women) was 50.18%. [1]<br>Assam · 2019-20 — Gross enrolment ratio (women) was 17.42%. [2]<br>Relative difference: 188.06%. Delhi was above Assam. | PASS |
+| For 2019-20, how much lower in percent was female GER in Assam than in Delhi? | aishe-states-ger.csv R4C34 = 17.42<br>aishe-states-ger.csv R4C76 = 50.18 Relative difference: 65.28%. Assam was below Delhi. | Assam · 2019-20 — Gross enrolment ratio (women) was 17.42%. [1]<br>Delhi · 2019-20 — Gross enrolment ratio (women) was 50.18%. [2]<br>Relative difference: 65.28%. Assam was below Delhi. | PASS |
+| In 2019, how far above Assam was Delhi for female GER in percentage points? | aishe-states-ger.csv R4C76 = 50.18<br>aishe-states-ger.csv R4C34 = 17.42 Difference: 32.76 percentage points. Delhi was above Assam. | Delhi · 2019-20 — Gross enrolment ratio (women) was 50.18%. [1]<br>Assam · 2019-20 — Gross enrolment ratio (women) was 17.42%. [2]<br>Difference: 32.76 percentage points. Delhi was above Assam. | PASS |
+| Women's GER: Assam minus Delhi, 2019–20. | aishe-states-ger.csv R4C34 = 17.42<br>aishe-states-ger.csv R4C76 = 50.18 Difference: 32.76 percentage points. Assam was below Delhi. | Assam · 2019-20 — Gross enrolment ratio (women) was 17.42%. [1]<br>Delhi · 2019-20 — Gross enrolment ratio (women) was 50.18%. [2]<br>Difference: 32.76 percentage points. Assam was below Delhi. | PASS |
+| University tally from the national headline figures in 2020/21? | aishe-headline.csv R5C2 = 1113  | All India had 1113 universities in 2020-21. [1] | PASS |
+| List men studying at PhD level in Manipur year by year. | aishe-states-enrolment.csv R2C597 = 332<br>aishe-states-enrolment.csv R3C597 = 601<br>aishe-states-enrolment.csv R4C597 = 538<br>aishe-states-enrolment.csv R5C597 = 624<br>aishe-states-enrolment.csv R6C597 = 725  | Manipur reported an estimated 332 enrolments (Ph.D., men) in 2017-18. [1]<br>Manipur reported an estimated 601 enrolments (Ph.D., men) in 2018-19. [2]<br>Manipur reported an estimated 538 enrolments (Ph.D., men) in 2019-20. [3]<br>Manipur reported an estimated 624 enrolments (Ph.D., men) in 2020-21. [4]<br>Manipur reported an estimated 725 enrolments (Ph.D., men) in 2021-22. [5] | PASS |
+| Provide the PTR in Jharkhand in 2017 for universities and colleges. | aishe-ptr.csv R2C93 = 77  | Jharkhand · 2017-18 — Pupil-teacher ratio (universities and colleges, regular and distance students) was 77 pupils per teacher. [1] | PASS |
+| How many SC men enrolled in Rajasthan in 2018/19? | aishe-states-social.csv R3C354 = 180245  | Rajasthan reported an estimated 180245 enrolments (men, Scheduled Castes) in 2018-19. [1] | PASS |
+| Give the top 4 states by count of professors in 2020-21. | aishe-states-teachers.csv R5C338 = 18150<br>aishe-states-teachers.csv R5C653 = 17906<br>aishe-states-teachers.csv R5C716 = 15608<br>aishe-states-teachers.csv R5C443 = 15342  | Highest first among 28 reporting locations. Ties share a rank.<br>1. Karnataka reported 18150 teachers (professors) in 2020-21. [1]<br>2. Tamil Nadu reported 17906 teachers (professors) in 2020-21. [2]<br>3. Uttar Pradesh reported 15608 teachers (professors) in 2020-21. [3]<br>4. Maharashtra reported 15342 teachers (professors) in 2020-21. [4] | PASS |
+| How many more universities did Maharashtra have than Kerala during 2018-19? | aishe-states-institutions.csv R3C20 = 62<br>aishe-states-institutions.csv R3C17 = 23 Difference: 39 universities. Maharashtra was above Kerala. | Maharashtra had 62 universities in 2018-19. [1]<br>Kerala had 23 universities in 2018-19. [2]<br>Difference: 39 universities. Maharashtra was above Kerala. | PASS |
+| How many universities were reported in 2018-19? | clarify | Please specify state or All India. | PASS |
+| Did hostel charges rise across Rajasthan in 2018/19? | refused | I could not find this information in the provided dataset. | PASS |
+
+## Original regression suite and earlier provider studies
 
 ## AISHE repair · 14 December 2026
 
@@ -28,7 +68,7 @@ The revised local pipeline passed 17/17. This control exercises interpretation, 
 
 ## Automated checks
 
-[Pytest XML](reports/pytest.xml) records 96 cases, 0 failures, 0 errors and 0 skips in 20.130 seconds. The suite includes the 17 cases above, real local retrieval and isolated uploads. Wrong year, geography, gender and category, adversarial input, missing operands, ties and simulated provider failures are exercised. Mocked provider tests are offline checks.
+[Pytest XML](reports/pytest.xml) records 111 cases, 0 failures, 0 errors and 0 skips in 66.635 seconds. The suite includes the 17 cases above, real local retrieval and isolated uploads. Wrong year, geography, gender and category, adversarial input, missing operands, ties and simulated provider failures are exercised. Mocked provider tests are offline checks.
 
 ## Live Streamlit smoke test
 

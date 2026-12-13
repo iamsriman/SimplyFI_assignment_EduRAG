@@ -1,0 +1,295 @@
+{
+  "timestamp": "2026-12-13T22:48:42.387091+00:00",
+  "questions_sha256": "b10ffdac1f069f8d9824e249508d45f90fb0db704147b0512acf9f531515c2d0",
+  "provider": "Local extractive",
+  "total": {
+    "n": 4,
+    "correct": 4,
+    "answerable": 3,
+    "false_refusals": 0,
+    "unsupported_answers": 0,
+    "accurate_citations": 3,
+    "cited_answers": 3
+  },
+  "groups": {
+    "comparison": {
+      "n": 1,
+      "correct": 1,
+      "answerable": 1,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 1,
+      "cited_answers": 1
+    },
+    "directed": {
+      "n": 1,
+      "correct": 1,
+      "answerable": 1,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 1,
+      "cited_answers": 1
+    },
+    "fact": {
+      "n": 1,
+      "correct": 1,
+      "answerable": 1,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 1,
+      "cited_answers": 1
+    },
+    "outside": {
+      "n": 1,
+      "correct": 1,
+      "answerable": 0,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 0,
+      "cited_answers": 0
+    }
+  },
+  "cases": [
+    {
+      "question": "In 2021–22, how many percentage points above the all-India gross enrolment ratio was Tamil Nadu? Show both rates and the difference.",
+      "category": "directed",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 254,
+          "label": "GER, All categories, women and men · Tamil Nadu",
+          "date": "2021-04-01",
+          "raw": "47"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 2,
+          "label": "GER, All categories, women and men · All India",
+          "date": "2021-04-01",
+          "raw": "28.4"
+        }
+      ],
+      "expected_calculation": "Difference: 18.6 percentage points. Tamil Nadu was above All India.",
+      "actual": "Tamil Nadu · 2021-22 — Gross enrolment ratio was 47%. [1]\nAll India · 2021-22 — Gross enrolment ratio was 28.4%. [2]\nDifference: 18.6 percentage points. Tamil Nadu was above All India.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-6-254",
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 254,
+          "date": "2021-04-01",
+          "label": "GER, All categories, women and men · Tamil Nadu",
+          "raw": "47",
+          "unit": "%"
+        },
+        {
+          "id": "a2-6-2",
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 2,
+          "date": "2021-04-01",
+          "label": "GER, All categories, women and men · All India",
+          "raw": "28.4",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Tamil Nadu",
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "directed",
+        "method": "Local extraction",
+        "ms": 142.67,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "Compare the gross enrolment ratio for Tamil Nadu and All India in 2021–22.",
+      "category": "comparison",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 254,
+          "label": "GER, All categories, women and men · Tamil Nadu",
+          "date": "2021-04-01",
+          "raw": "47"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 2,
+          "label": "GER, All categories, women and men · All India",
+          "date": "2021-04-01",
+          "raw": "28.4"
+        }
+      ],
+      "expected_calculation": "Difference: 18.6 percentage points.",
+      "actual": "Tamil Nadu · 2021-22 — Gross enrolment ratio was 47%. [1]\nAll India · 2021-22 — Gross enrolment ratio was 28.4%. [2]\nDifference: 18.6 percentage points.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-6-254",
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 254,
+          "date": "2021-04-01",
+          "label": "GER, All categories, women and men · Tamil Nadu",
+          "raw": "47",
+          "unit": "%"
+        },
+        {
+          "id": "a2-6-2",
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 2,
+          "date": "2021-04-01",
+          "label": "GER, All categories, women and men · All India",
+          "raw": "28.4",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Tamil Nadu",
+            "All India"
+          ],
+          "year": [
+            "2021-22"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "compare",
+        "method": "Local extraction",
+        "ms": 8.79,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "How many universities did Assam report in 2019–20?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 4,
+          "column": 5,
+          "label": "Universities · Assam",
+          "date": "2019-04-01",
+          "raw": "26"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Assam had 26 universities in 2019-20. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a1-4-5",
+          "file": "aishe-states-institutions.csv",
+          "row": 4,
+          "column": 5,
+          "date": "2019-04-01",
+          "label": "Universities · Assam",
+          "raw": "26",
+          "unit": "universities"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "geo": [
+            "Assam"
+          ],
+          "year": [
+            "2019-20"
+          ],
+          "indicator": [
+            "Universities"
+          ],
+          "unit": [
+            "universities"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 34149.89,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      }
+    },
+    {
+      "question": "How much tuition did students pay in Goa during 2020–21?",
+      "category": "outside",
+      "expected": "refused",
+      "expected_cells": [],
+      "expected_calculation": "",
+      "actual": "I could not find this information in the provided dataset.",
+      "status": "refused",
+      "correct": true,
+      "cited": [],
+      "citation_ok": null,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "reason": "unrecognized_terms",
+        "ms": 5.84,
+        "llm_ms": 0,
+        "model": ""
+      }
+    }
+  ]
+}

@@ -2,7 +2,25 @@
 
 EduRAG answers questions about seven historical All India Survey on Higher Education tables for the SimplyFI dataset chatbot assignment. The default path uses local MiniLM embeddings, persistent ChromaDB, lexical retrieval, a cross-encoder and an open-weight Groq model. The chat shows the source cells behind each answer.
 
-## December 2026 repair
+## Streamlit Community Cloud
+
+Use app.py as the entry point and Python 3.12. Deploy the project files at the repository root, including all seven CSVs under data/raw, scripts, src, model_files.json, models.json, requirements.txt and the reports folder for dashboard history. Set GROQ_API_KEY as a top-level Streamlit secret. Keep secrets out of the repository. The default is Groq openai/gpt-oss-20b. Local extractive works without an API key.
+
+No terminal commands are needed on Cloud. The first session checks the two pinned model snapshots, downloads missing or damaged files from Hugging Face and validates their SHA-256 digests. It checks the manifest, CSV signature, chunk metadata and Chroma collection. Missing or invalid AISHE indexes trigger automatic ingestion with a progress bar. A verified generation is published before chat is enabled. A warm session reuses the cached resources. Ephemeral storage can be cleared on restart, so a later cold boot can rebuild. Network access, writable local storage and adequate memory are required. The retry button handles temporary startup failures.
+
+The isolated Windows Streamlit test started without storage, models or credentials. Both models downloaded and all 13,784 vectors were built in a 282.84-second startup including verification. Two reruns reused the collection. See [startup results](reports/cloud_startup.json). This timing is specific to that machine. The deployed Linux instance has no verified measurement yet. Uploaded indexes are stored on the server and selectable by other sessions. Only use public test data on a shared deployment.
+
+## Verification
+
+The final isolated Pytest run passed 111 cases. Chrome showed all four expected answers or refusals. Both comparison requests passed Groq verification. The Assam lookup required deterministic recovery and the unrelated fee question stopped locally. An initial 19/21 fresh set revealed two relative-percentage misses. Those cases passed on replay and a subsequent set passed 12/12.
+
+## Comparing statistics
+
+Ask “In 2021–22, how many percentage points above the all-India gross enrolment ratio was Tamil Nadu? Show both rates and the difference.” The absolute rate gap is 18.6 percentage points. A relative comparison uses the reference rate as denominator, so Tamil Nadu is 65.49% above the national rate. Reversing a relative comparison changes the denominator. The system checks the actual direction against the source values.
+
+[Latest assessment tests](TEST_REPORT.md) · [Detailed results](EVALUATION_REPORT.md) · [Comparison screenshot](screenshots/assessment-1.png)
+
+## Earlier December 2026 repair
 
 The original mixed-provider browser sample had 6 correct answers out of 17. The revised offline pipeline passed all 17 with matching CSV citations and passed 44/44 fresh questions across all seven tables. Two earlier held-out sets scored 53/59 and 41/46 on their first runs. See the [case-by-case test report](TEST_REPORT.md) and [evaluation by category](EVALUATION_REPORT.md) for the original misses and subsequent replays.
 
@@ -14,10 +32,10 @@ Three real Groq calls produced two verified extractions and one visibly labeled 
 
 From the project folder, run `./run_windows.bat` in PowerShell. It reuses the project virtual environment and index, checks installed package versions, installs missing dependencies and downloads the pinned models on a fresh setup. Visit [the local application](http://127.0.0.1:8501). Stop with Ctrl+C. Use a short local project path with several GB free. The verified environment is 64-bit CPython 3.12.10 on Windows, with CPU PyTorch 2.8.0. First-run downloads require internet access.
 
-For the repaired build on the review port, use the existing environment and open [the review instance](http://127.0.0.1:8527). An already running server can retain earlier imports. Restart it to pick up code changes.
+For the repaired build on the review port, use the existing environment and open [the review instance](http://127.0.0.1:8531). An already running server can retain earlier imports. Restart it to pick up code changes.
 
 ```powershell
-.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8527
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8531
 ```
 
 In VS Code, open the folder, choose **Python → Select Interpreter** and point to `.venv\Scripts\python.exe`. Use a terminal in the same folder. For manual installation on a new machine with the Python launcher, run these commands.
@@ -105,7 +123,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m pip check
 & $py -m scripts.verify_setup
 & $py -m pytest -q --junitxml=reports/pytest.xml
-& $py -m scripts.review browser17 holdout holdout_final holdout_confirm
+& $py -m scripts.review browser17 holdout holdout_final holdout_confirm comparatives holdout_cloud holdout_direction
 & $py -m scripts.report
 ```
 
@@ -117,11 +135,13 @@ First-pass held-out results stay in place. Subsequent runs write files ending in
 & $py -m scripts.evaluate
 ```
 
-For a small Groq-only test, preserve the current logs, confirm free plan capacity, start the app on 8527 and run the preflight. Check the returned quota headers before the Chrome step. This uses the stored Groq probe and a fresh AppTest request, followed by two live Chrome questions and one local rejection. It replaces reports/streamlit_groq.json and the three review screenshots.
+The optional python -m scripts.test_startup check downloads both snapshots to a new temporary project under .cache and builds an isolated index using the existing interpreter. For the latest Chrome test, verify the free quota and run python -m scripts.assessment_ui 8531 against a fresh instance. This refreshes the four case logs and five screenshots.
+
+For the earlier Groq-only test, preserve the current logs, confirm free plan capacity, start the app on 8531 and run the preflight. Check the returned quota headers before the Chrome step. This uses the stored Groq probe and a fresh AppTest request, followed by two live Chrome questions and one local rejection. It replaces reports/streamlit_groq.json and the three review screenshots.
 
 ```powershell
 & $py -m scripts.smoke_groq --preflight
-& $py -m scripts.smoke_groq --browser 8527
+& $py -m scripts.smoke_groq --browser 8531
 & $py -m scripts.report
 ```
 
@@ -141,7 +161,7 @@ On 100 questions, local Semantic, Hybrid and Advanced passed 92, 90 and 100 resp
 
 ## Troubleshooting
 
-- Missing model or an interrupted download — rerun `python -m scripts.models` with the project interpreter. Stop the server and run `python -m scripts.ingest --force` after intentional source or schema changes.
+- Missing model or an interrupted download — rerun `python -m scripts.models` with the project interpreter. Startup automatically validates the index and rebuilds stale generations. Use Retry startup after resolving connectivity issues.
 - First query slow — the encoders are loaded lazily. Hybrid avoids the second model. Persisted indexes survive restarts.
 - HTTP 401 or 403 — check the local key and model permissions. HTTP 429 — wait for the provider’s quota reset. With an empty completion or timeout, increase the deadline or choose a provider explicitly. Never remove the NVIDIA suffix.
 - False refusal — inspect retrieval candidates and the named survey year. Use the exact level or rank from the preview. The checker can reject valid paraphrases. Lowering a similarity threshold cannot supply a missing observation.

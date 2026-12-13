@@ -11,14 +11,26 @@ from src.retrieval.search import Search
 from src.retrieval.store import model, raw_files
 
 
-def main():
+def check_packages():
+    from packaging.requirements import Requirement
+
     versions = {}
     for requirement in (ROOT / "requirements.txt").read_text().splitlines():
-        package, expected = requirement.split("==")
+        if not requirement or requirement.startswith(("#", "--")):
+            continue
+        spec = Requirement(requirement)
+        if spec.marker and not spec.marker.evaluate():
+            continue
+        package = spec.name
         actual = version(package)
-        if actual.split("+")[0] != expected:
+        if actual not in spec.specifier:
             raise RuntimeError(f"Version mismatch for {package}")
         versions[package] = actual
+    return versions
+
+
+def main():
+    versions = check_packages()
     assert sys.version_info[:2] in ((3, 11), (3, 12))
     assert set(raw_files()) == set(FILES)
     search = Search()

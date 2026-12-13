@@ -1,0 +1,42 @@
+[
+  {
+    "timestamp": "2026-12-13T22:49:57.406957+00:00",
+    "question": "In 2021–22, how many percentage points above the all-India gross enrolment ratio was Tamil Nadu? Show both rates and the difference.",
+    "actual": "Tamil Nadu · 2021-22 — Gross enrolment ratio was 47%. [1]\nAll India · 2021-22 — Gross enrolment ratio was 28.4%. [2]\nDifference: 18.6 percentage points. Tamil Nadu was above All India.",
+    "method": "Groq verified extraction",
+    "model": "openai/gpt-oss-20b",
+    "tokens": 807,
+    "correct": true,
+    "display": "school\nTamil Nadu · 2021-22 — Gross enrolment ratio was 47%. [1]\nAll India · 2021-22 — Gross enrolment ratio was 28.4%. [2]\nDifference: 18.6 percentage points. Tamil Nadu was above All India.\n\nopenai/gpt-oss-20b · Groq verified extraction · Advanced · 2,444 ms · 807 tokens\n\nkeyboard_arrow_down\n\nCited source [1] · aishe-states-ger.csv · Row 6\n\nTamil Nadu · 2021-22 | Gross enrolment ratio (GER), women and men, All categories: 47 %.\n\nAISHE / a2-6-254 / Column 254 / 2021-04-01\n\nGER, All categories, women and men · Tamil Nadu  →  47 %\n\nMeasure of India · AISHE\n\nSimilarity = 1 − cosine distance. Higher is closer. Ranks start at 1. Blank scores indicate an unused branch or exact lookup.\n\nkeyboard_arrow_down\n\nCited source [2] · aishe-states-ger.csv · Row 6\n\nAll India · 2021-22 | Gross enrolment ratio (GER), women and men, All categories: 28.4 %.\n\nAISHE / a2-6-2 / Column 2 / 2021-04-01\n\nGER, All categories, women and men · All India  →  28.4 %\n\nMeasure of India · AISHE\n\nSimilarity = 1 − cosine distance. Higher is closer. Ranks start at 1. Blank scores indicate an unused branch or exact lookup.\n\nkeyboard_arrow_right\n\nRetrieval explorer · 2 candidates"
+  },
+  {
+    "timestamp": "2026-12-13T22:50:14.418894+00:00",
+    "question": "Compare the gross enrolment ratio for Tamil Nadu and All India in 2021–22.",
+    "actual": "Tamil Nadu · 2021-22 — Gross enrolment ratio was 47%. [1]\nAll India · 2021-22 — Gross enrolment ratio was 28.4%. [2]\nDifference: 18.6 percentage points.",
+    "method": "Groq verified extraction",
+    "model": "openai/gpt-oss-20b",
+    "tokens": 797,
+    "correct": true,
+    "display": "school\nTamil Nadu · 2021-22 — Gross enrolment ratio was 47%. [1]\nAll India · 2021-22 — Gross enrolment ratio was 28.4%. [2]\nDifference: 18.6 percentage points.\n\nopenai/gpt-oss-20b · Groq verified extraction · Advanced · 6,519 ms · 797 tokens\n\nkeyboard_arrow_down\n\nCited source [1] · aishe-states-ger.csv · Row 6\n\nTamil Nadu · 2021-22 | Gross enrolment ratio (GER), women and men, All categories: 47 %.\n\nAISHE / a2-6-254 / Column 254 / 2021-04-01\n\nGER, All categories, women and men · Tamil Nadu  →  47 %\n\nMeasure of India · AISHE\n\nSimilarity = 1 − cosine distance. Higher is closer. Ranks start at 1. Blank scores indicate an unused branch or exact lookup.\n\nkeyboard_arrow_down\n\nCited source [2] · aishe-states-ger.csv · Row 6\n\nAll India · 2021-22 | Gross enrolment ratio (GER), women and men, All categories: 28.4 %.\n\nAISHE / a2-6-2 / Column 2 / 2021-04-01\n\nGER, All categories, women and men · All India  →  28.4 %\n\nMeasure of India · AISHE\n\nSimilarity = 1 − cosine distance. Higher is closer. Ranks start at 1. Blank scores indicate an unused branch or exact lookup.\n\nkeyboard_arrow_right\n\nRetrieval explorer · 2 candidates"
+  },
+  {
+    "timestamp": "2026-12-13T22:54:44.206245+00:00",
+    "question": "How many universities did Assam report in 2019–20?",
+    "actual": "Assam had 26 universities in 2019-20. [1]",
+    "method": "Deterministic recovery",
+    "model": "openai/gpt-oss-20b",
+    "tokens": 562,
+    "correct": true,
+    "display": "school\nAssam had 26 universities in 2019-20. [1]\n\nThe model response failed verification. This answer uses the exact source cells.\n\nopenai/gpt-oss-20b · Deterministic recovery · Advanced · 26,318 ms · 562 tokens\n\nkeyboard_arrow_down\n\nCited source [1] · aishe-states-institutions.csv · Row 4\n\nAssam · 2019-20 | Universities: 26 universities.\n\nAISHE / a1-4-5 / Column 5 / 2019-04-01\n\nUniversities · Assam  →  26 universities\n\nMeasure of India · AISHE\n\nSimilarity = 1 − cosine distance. Higher is closer. Ranks start at 1. Blank scores indicate an unused branch or exact lookup.\n\nkeyboard_arrow_right\n\nRetrieval explorer · 1 candidates"
+  },
+  {
+    "timestamp": "2026-12-13T22:54:51.125282+00:00",
+    "question": "How much tuition did students pay in Goa during 2020–21?",
+    "actual": "I could not find this information in the provided dataset.",
+    "method": "Local guard",
+    "model": null,
+    "tokens": null,
+    "correct": true,
+    "display": "school\nI could not find this information in the provided dataset.\n\nCould not interpret all the requested terms.\n\nAdvanced · 7 ms"
+  }
+]

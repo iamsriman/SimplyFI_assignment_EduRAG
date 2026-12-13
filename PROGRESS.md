@@ -19,3 +19,11 @@
 ## Resume
 
 Use the project interpreter. Run python -m scripts.verify_setup, then run_windows.bat. The current manifest is storage/aishe/manifest.json. New provider evaluations require a quota check. Remaining limitations include the historical false refusal on Q066 and the model verification miss on case 17, variation in raw provider output and unknown public redistribution rights. Run python -m scripts.package after updating reports. Keep the archive local.
+
+## Cloud startup and comparative questions
+
+- [x] Reproduced the two exact questions locally and via Streamlit AppTest. Saved the parser trace, Groq limits and validation outcome.
+- [x] Verified an empty project runtime downloaded two model snapshots and created 13,784 Chroma records without a terminal command from the user.
+- [x] Confirmed unchanged CSVs, original regression tests and 21/21 after correcting the two first-pass relative comparison misses. The follow-up set passed 12/12.
+- [x] Reduced reranking batch size after a concurrent memory error. The separate rerun passed 111 tests.
+- [ ] Deploy the verified checkout through the owner's repository and confirm the public instance. No publication or submission was authorized.

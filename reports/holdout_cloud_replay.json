@@ -1,0 +1,1621 @@
+{
+  "timestamp": "2026-12-13T22:48:44.363305+00:00",
+  "questions_sha256": "f0847c39c3fa307596228f9819b6817f73fa35aafb80fce4f9e776867f6039bc",
+  "provider": "Local extractive",
+  "total": {
+    "n": 21,
+    "correct": 21,
+    "answerable": 16,
+    "false_refusals": 0,
+    "unsupported_answers": 0,
+    "accurate_citations": 16,
+    "cited_answers": 16
+  },
+  "groups": {
+    "ambiguous": {
+      "n": 2,
+      "correct": 2,
+      "answerable": 0,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 0,
+      "cited_answers": 0
+    },
+    "comparison": {
+      "n": 1,
+      "correct": 1,
+      "answerable": 1,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 1,
+      "cited_answers": 1
+    },
+    "directed": {
+      "n": 3,
+      "correct": 3,
+      "answerable": 3,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 3,
+      "cited_answers": 3
+    },
+    "fact": {
+      "n": 5,
+      "correct": 5,
+      "answerable": 5,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 5,
+      "cited_answers": 5
+    },
+    "missing": {
+      "n": 1,
+      "correct": 1,
+      "answerable": 0,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 0,
+      "cited_answers": 0
+    },
+    "outside": {
+      "n": 2,
+      "correct": 2,
+      "answerable": 0,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 0,
+      "cited_answers": 0
+    },
+    "percentage": {
+      "n": 1,
+      "correct": 1,
+      "answerable": 1,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 1,
+      "cited_answers": 1
+    },
+    "ranking": {
+      "n": 2,
+      "correct": 2,
+      "answerable": 2,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 2,
+      "cited_answers": 2
+    },
+    "relative": {
+      "n": 2,
+      "correct": 2,
+      "answerable": 2,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 2,
+      "cited_answers": 2
+    },
+    "trend": {
+      "n": 2,
+      "correct": 2,
+      "answerable": 2,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 2,
+      "cited_answers": 2
+    }
+  },
+  "cases": [
+    {
+      "question": "By how many percentage points did Karnataka's GER exceed Bihar's during 2020/21?",
+      "category": "directed",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 131,
+          "label": "GER, All categories, women and men · Karnataka",
+          "date": "2020-04-01",
+          "raw": "35.96"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 41,
+          "label": "GER, All categories, women and men · Bihar",
+          "date": "2020-04-01",
+          "raw": "15.88"
+        }
+      ],
+      "expected_calculation": "Difference: 20.08 percentage points. Karnataka was above Bihar.",
+      "actual": "Karnataka · 2020-21 — Gross enrolment ratio was 35.96%. [1]\nBihar · 2020-21 — Gross enrolment ratio was 15.88%. [2]\nDifference: 20.08 percentage points. Karnataka was above Bihar.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-5-131",
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 131,
+          "date": "2020-04-01",
+          "label": "GER, All categories, women and men · Karnataka",
+          "raw": "35.96",
+          "unit": "%"
+        },
+        {
+          "id": "a2-5-41",
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 41,
+          "date": "2020-04-01",
+          "label": "GER, All categories, women and men · Bihar",
+          "raw": "15.88",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Karnataka",
+            "Bihar"
+          ],
+          "year": [
+            "2020-21"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "directed",
+        "method": "Local extraction",
+        "ms": 6.78,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "In 2020/21, by how many pp did Bihar trail Karnataka on GER?",
+      "category": "directed",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 41,
+          "label": "GER, All categories, women and men · Bihar",
+          "date": "2020-04-01",
+          "raw": "15.88"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 131,
+          "label": "GER, All categories, women and men · Karnataka",
+          "date": "2020-04-01",
+          "raw": "35.96"
+        }
+      ],
+      "expected_calculation": "Difference: 20.08 percentage points. Bihar was below Karnataka.",
+      "actual": "Bihar · 2020-21 — Gross enrolment ratio was 15.88%. [1]\nKarnataka · 2020-21 — Gross enrolment ratio was 35.96%. [2]\nDifference: 20.08 percentage points. Bihar was below Karnataka.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-5-41",
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 41,
+          "date": "2020-04-01",
+          "label": "GER, All categories, women and men · Bihar",
+          "raw": "15.88",
+          "unit": "%"
+        },
+        {
+          "id": "a2-5-131",
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 131,
+          "date": "2020-04-01",
+          "label": "GER, All categories, women and men · Karnataka",
+          "raw": "35.96",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Bihar",
+            "Karnataka"
+          ],
+          "year": [
+            "2020-21"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "directed",
+        "method": "Local extraction",
+        "ms": 7.42,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "What percent higher was Karnataka’s GER than Bihar’s in 2020–21?",
+      "category": "relative",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 131,
+          "label": "GER, All categories, women and men · Karnataka",
+          "date": "2020-04-01",
+          "raw": "35.96"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 41,
+          "label": "GER, All categories, women and men · Bihar",
+          "date": "2020-04-01",
+          "raw": "15.88"
+        }
+      ],
+      "expected_calculation": "Relative difference: 126.45%. Karnataka was above Bihar.",
+      "actual": "Karnataka · 2020-21 — Gross enrolment ratio was 35.96%. [1]\nBihar · 2020-21 — Gross enrolment ratio was 15.88%. [2]\nRelative difference: 126.45%. Karnataka was above Bihar.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-5-131",
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 131,
+          "date": "2020-04-01",
+          "label": "GER, All categories, women and men · Karnataka",
+          "raw": "35.96",
+          "unit": "%"
+        },
+        {
+          "id": "a2-5-41",
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 41,
+          "date": "2020-04-01",
+          "label": "GER, All categories, women and men · Bihar",
+          "raw": "15.88",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Karnataka",
+            "Bihar"
+          ],
+          "year": [
+            "2020-21"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "relative",
+        "method": "Local extraction",
+        "ms": 7.91,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "What percent lower was Bihar’s GER than Karnataka’s in 2020–21?",
+      "category": "relative",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 41,
+          "label": "GER, All categories, women and men · Bihar",
+          "date": "2020-04-01",
+          "raw": "15.88"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 131,
+          "label": "GER, All categories, women and men · Karnataka",
+          "date": "2020-04-01",
+          "raw": "35.96"
+        }
+      ],
+      "expected_calculation": "Relative difference: 55.84%. Bihar was below Karnataka.",
+      "actual": "Bihar · 2020-21 — Gross enrolment ratio was 15.88%. [1]\nKarnataka · 2020-21 — Gross enrolment ratio was 35.96%. [2]\nRelative difference: 55.84%. Bihar was below Karnataka.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-5-41",
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 41,
+          "date": "2020-04-01",
+          "label": "GER, All categories, women and men · Bihar",
+          "raw": "15.88",
+          "unit": "%"
+        },
+        {
+          "id": "a2-5-131",
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 131,
+          "date": "2020-04-01",
+          "label": "GER, All categories, women and men · Karnataka",
+          "raw": "35.96",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Bihar",
+            "Karnataka"
+          ],
+          "year": [
+            "2020-21"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "relative",
+        "method": "Local extraction",
+        "ms": 6.83,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "How many percentage points below the national average was Assam's gross enrollment rate in 2018-19?",
+      "category": "directed",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 3,
+          "column": 32,
+          "label": "GER, All categories, women and men · Assam",
+          "date": "2018-04-01",
+          "raw": "17.99"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 3,
+          "column": 2,
+          "label": "GER, All categories, women and men · All India",
+          "date": "2018-04-01",
+          "raw": "24.93"
+        }
+      ],
+      "expected_calculation": "Difference: 6.94 percentage points. Assam was below All India.",
+      "actual": "Assam · 2018-19 — Gross enrolment ratio was 17.99%. [1]\nAll India · 2018-19 — Gross enrolment ratio was 24.93%. [2]\nDifference: 6.94 percentage points. Assam was below All India.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-3-32",
+          "file": "aishe-states-ger.csv",
+          "row": 3,
+          "column": 32,
+          "date": "2018-04-01",
+          "label": "GER, All categories, women and men · Assam",
+          "raw": "17.99",
+          "unit": "%"
+        },
+        {
+          "id": "a2-3-2",
+          "file": "aishe-states-ger.csv",
+          "row": 3,
+          "column": 2,
+          "date": "2018-04-01",
+          "label": "GER, All categories, women and men · All India",
+          "raw": "24.93",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Assam",
+            "All India"
+          ],
+          "year": [
+            "2018-19"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "directed",
+        "method": "Local extraction",
+        "ms": 7.56,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "In 2017–18 compare the GER of Rajasthan vs Punjab.",
+      "category": "comparison",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 2,
+          "column": 236,
+          "label": "GER, All categories, women and men · Rajasthan",
+          "date": "2017-04-01",
+          "raw": "21.3"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 2,
+          "column": 230,
+          "label": "GER, All categories, women and men · Punjab",
+          "date": "2017-04-01",
+          "raw": "29.21"
+        }
+      ],
+      "expected_calculation": "Difference: 7.91 percentage points.",
+      "actual": "Rajasthan · 2017-18 — Gross enrolment ratio was 21.3%. [1]\nPunjab · 2017-18 — Gross enrolment ratio was 29.21%. [2]\nDifference: 7.91 percentage points.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-2-236",
+          "file": "aishe-states-ger.csv",
+          "row": 2,
+          "column": 236,
+          "date": "2017-04-01",
+          "label": "GER, All categories, women and men · Rajasthan",
+          "raw": "21.3",
+          "unit": "%"
+        },
+        {
+          "id": "a2-2-230",
+          "file": "aishe-states-ger.csv",
+          "row": 2,
+          "column": 230,
+          "date": "2017-04-01",
+          "label": "GER, All categories, women and men · Punjab",
+          "raw": "29.21",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Rajasthan",
+            "Punjab"
+          ],
+          "year": [
+            "2017-18"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "compare",
+        "method": "Local extraction",
+        "ms": 6.79,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "Please find the count of male doctorate students in Odisha in AY 2018/19.",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 3,
+          "column": 705,
+          "label": "Enrolment, Ph.D., men · Odisha",
+          "date": "2018-04-01",
+          "raw": "2052"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Odisha reported an estimated 2052 enrolments (Ph.D., men) in 2018-19. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a0-3-705",
+          "file": "aishe-states-enrolment.csv",
+          "row": 3,
+          "column": 705,
+          "date": "2018-04-01",
+          "label": "Enrolment, Ph.D., men · Odisha",
+          "raw": "2052",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "level": [
+            "Ph.D."
+          ],
+          "gender": [
+            "men"
+          ],
+          "geo": [
+            "Odisha"
+          ],
+          "year": [
+            "2018-19"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 598.85,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      }
+    },
+    {
+      "question": "How many women professors were reported by Kerala for 2020/21?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-teachers.csv",
+          "row": 5,
+          "column": 361,
+          "label": "Teachers, professors, women · Kerala",
+          "date": "2020-04-01",
+          "raw": "1991"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Kerala reported 1991 teachers (women, professors) in 2020-21. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a3-5-361",
+          "file": "aishe-states-teachers.csv",
+          "row": 5,
+          "column": 361,
+          "date": "2020-04-01",
+          "label": "Teachers, professors, women · Kerala",
+          "raw": "1991",
+          "unit": "teachers"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women"
+          ],
+          "rank": [
+            "professors"
+          ],
+          "geo": [
+            "Kerala"
+          ],
+          "year": [
+            "2020-21"
+          ],
+          "indicator": [
+            "Teachers"
+          ],
+          "unit": [
+            "teachers"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 190.21,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      }
+    },
+    {
+      "question": "For 2019, give the PTR for regular students only in Karnataka.",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-ptr.csv",
+          "row": 4,
+          "column": 101,
+          "label": "Pupils per teacher, all institutions, regular only students · Karnataka",
+          "date": "2019-04-01",
+          "raw": "14.16"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Karnataka · 2019-20 — Pupil-teacher ratio (all institutions, regular only students) was 14.16 pupils per teacher. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a4-4-101",
+          "file": "aishe-ptr.csv",
+          "row": 4,
+          "column": 101,
+          "date": "2019-04-01",
+          "label": "Pupils per teacher, all institutions, regular only students · Karnataka",
+          "raw": "14.16",
+          "unit": "pupils per teacher"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "scope": [
+            "all institutions"
+          ],
+          "attendance": [
+            "regular only students"
+          ],
+          "geo": [
+            "Karnataka"
+          ],
+          "year": [
+            "2019-20"
+          ],
+          "indicator": [
+            "PTR"
+          ],
+          "unit": [
+            "pupils per teacher"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 236.51,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      }
+    },
+    {
+      "question": "Scheduled Tribe female enrolments in Gujarat, 2020-2021?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-social.csv",
+          "row": 5,
+          "column": 142,
+          "label": "Enrolment, Scheduled Tribes, women · Gujarat",
+          "date": "2020-04-01",
+          "raw": "87551"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Gujarat reported an estimated 87551 enrolments (women, Scheduled Tribes) in 2020-21. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a5-5-142",
+          "file": "aishe-states-social.csv",
+          "row": 5,
+          "column": 142,
+          "date": "2020-04-01",
+          "label": "Enrolment, Scheduled Tribes, women · Gujarat",
+          "raw": "87551",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women"
+          ],
+          "social": [
+            "Scheduled Tribes"
+          ],
+          "geo": [
+            "Gujarat"
+          ],
+          "year": [
+            "2020-21"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 186.87,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      }
+    },
+    {
+      "question": "Report the headline tally of teachers during 2017–18.",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-headline.csv",
+          "row": 2,
+          "column": 5,
+          "label": "Teachers",
+          "date": "2017-04-01",
+          "raw": "1284755"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India reported 1284755 teachers in 2017-18. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a6-2-5",
+          "file": "aishe-headline.csv",
+          "row": 2,
+          "column": 5,
+          "date": "2017-04-01",
+          "label": "Teachers",
+          "raw": "1284755",
+          "unit": "teachers"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "rank": [
+            "all teachers"
+          ],
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2017-18"
+          ],
+          "indicator": [
+            "Teachers"
+          ],
+          "unit": [
+            "teachers"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 642.45,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      }
+    },
+    {
+      "question": "Show the annual count of universities reported for West Bengal over time.",
+      "category": "trend",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 2,
+          "column": 35,
+          "label": "Universities · West Bengal",
+          "date": "2017-04-01",
+          "raw": "43"
+        },
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 35,
+          "label": "Universities · West Bengal",
+          "date": "2018-04-01",
+          "raw": "45"
+        },
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 4,
+          "column": 35,
+          "label": "Universities · West Bengal",
+          "date": "2019-04-01",
+          "raw": "47"
+        },
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 5,
+          "column": 35,
+          "label": "Universities · West Bengal",
+          "date": "2020-04-01",
+          "raw": "52"
+        },
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 6,
+          "column": 35,
+          "label": "Universities · West Bengal",
+          "date": "2021-04-01",
+          "raw": "58"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "West Bengal had 43 universities in 2017-18. [1]\nWest Bengal had 45 universities in 2018-19. [2]\nWest Bengal had 47 universities in 2019-20. [3]\nWest Bengal had 52 universities in 2020-21. [4]\nWest Bengal had 58 universities in 2021-22. [5]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a1-2-35",
+          "file": "aishe-states-institutions.csv",
+          "row": 2,
+          "column": 35,
+          "date": "2017-04-01",
+          "label": "Universities · West Bengal",
+          "raw": "43",
+          "unit": "universities"
+        },
+        {
+          "id": "a1-3-35",
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 35,
+          "date": "2018-04-01",
+          "label": "Universities · West Bengal",
+          "raw": "45",
+          "unit": "universities"
+        },
+        {
+          "id": "a1-4-35",
+          "file": "aishe-states-institutions.csv",
+          "row": 4,
+          "column": 35,
+          "date": "2019-04-01",
+          "label": "Universities · West Bengal",
+          "raw": "47",
+          "unit": "universities"
+        },
+        {
+          "id": "a1-5-35",
+          "file": "aishe-states-institutions.csv",
+          "row": 5,
+          "column": 35,
+          "date": "2020-04-01",
+          "label": "Universities · West Bengal",
+          "raw": "52",
+          "unit": "universities"
+        },
+        {
+          "id": "a1-6-35",
+          "file": "aishe-states-institutions.csv",
+          "row": 6,
+          "column": 35,
+          "date": "2021-04-01",
+          "label": "Universities · West Bengal",
+          "raw": "58",
+          "unit": "universities"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "geo": [
+            "West Bengal"
+          ],
+          "indicator": [
+            "Universities"
+          ],
+          "year": [
+            "2017-18",
+            "2018-19",
+            "2019-20",
+            "2020-21",
+            "2021-22"
+          ],
+          "unit": [
+            "universities"
+          ]
+        },
+        "operation": "trend",
+        "method": "Python calculation",
+        "ms": 5.2,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 5,
+        "missing": []
+      }
+    },
+    {
+      "question": "Year by year, list the GER of SC women in Haryana.",
+      "category": "trend",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 2,
+          "column": 103,
+          "label": "GER, Scheduled Castes, women · Haryana",
+          "date": "2017-04-01",
+          "raw": "18.67"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 3,
+          "column": 103,
+          "label": "GER, Scheduled Castes, women · Haryana",
+          "date": "2018-04-01",
+          "raw": "21.12"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 103,
+          "label": "GER, Scheduled Castes, women · Haryana",
+          "date": "2019-04-01",
+          "raw": "20.63"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 103,
+          "label": "GER, Scheduled Castes, women · Haryana",
+          "date": "2020-04-01",
+          "raw": "23.78"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 103,
+          "label": "GER, Scheduled Castes, women · Haryana",
+          "date": "2021-04-01",
+          "raw": "29.2"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Haryana · 2017-18 — Gross enrolment ratio (women, Scheduled Castes) was 18.67%. [1]\nHaryana · 2018-19 — Gross enrolment ratio (women, Scheduled Castes) was 21.12%. [2]\nHaryana · 2019-20 — Gross enrolment ratio (women, Scheduled Castes) was 20.63%. [3]\nHaryana · 2020-21 — Gross enrolment ratio (women, Scheduled Castes) was 23.78%. [4]\nHaryana · 2021-22 — Gross enrolment ratio (women, Scheduled Castes) was 29.2%. [5]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-2-103",
+          "file": "aishe-states-ger.csv",
+          "row": 2,
+          "column": 103,
+          "date": "2017-04-01",
+          "label": "GER, Scheduled Castes, women · Haryana",
+          "raw": "18.67",
+          "unit": "%"
+        },
+        {
+          "id": "a2-3-103",
+          "file": "aishe-states-ger.csv",
+          "row": 3,
+          "column": 103,
+          "date": "2018-04-01",
+          "label": "GER, Scheduled Castes, women · Haryana",
+          "raw": "21.12",
+          "unit": "%"
+        },
+        {
+          "id": "a2-4-103",
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 103,
+          "date": "2019-04-01",
+          "label": "GER, Scheduled Castes, women · Haryana",
+          "raw": "20.63",
+          "unit": "%"
+        },
+        {
+          "id": "a2-5-103",
+          "file": "aishe-states-ger.csv",
+          "row": 5,
+          "column": 103,
+          "date": "2020-04-01",
+          "label": "GER, Scheduled Castes, women · Haryana",
+          "raw": "23.78",
+          "unit": "%"
+        },
+        {
+          "id": "a2-6-103",
+          "file": "aishe-states-ger.csv",
+          "row": 6,
+          "column": 103,
+          "date": "2021-04-01",
+          "label": "GER, Scheduled Castes, women · Haryana",
+          "raw": "29.2",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women"
+          ],
+          "social": [
+            "Scheduled Castes"
+          ],
+          "geo": [
+            "Haryana"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "year": [
+            "2017-18",
+            "2018-19",
+            "2019-20",
+            "2020-21",
+            "2021-22"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "trend",
+        "method": "Python calculation",
+        "ms": 6.42,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 5,
+        "missing": []
+      }
+    },
+    {
+      "question": "Which four states reported the most colleges in 2018/19?",
+      "category": "ranking",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 70,
+          "label": "Colleges · Uttar Pradesh",
+          "date": "2018-04-01",
+          "raw": "7078"
+        },
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 57,
+          "label": "Colleges · Maharashtra",
+          "date": "2018-04-01",
+          "raw": "4340"
+        },
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 52,
+          "label": "Colleges · Karnataka",
+          "date": "2018-04-01",
+          "raw": "3670"
+        },
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 65,
+          "label": "Colleges · Rajasthan",
+          "date": "2018-04-01",
+          "raw": "3156"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Highest first among 28 reporting locations. Ties share a rank.\n1. Uttar Pradesh had 7078 colleges in 2018-19. [1]\n2. Maharashtra had 4340 colleges in 2018-19. [2]\n3. Karnataka had 3670 colleges in 2018-19. [3]\n4. Rajasthan had 3156 colleges in 2018-19. [4]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a1-3-70",
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 70,
+          "date": "2018-04-01",
+          "label": "Colleges · Uttar Pradesh",
+          "raw": "7078",
+          "unit": "colleges"
+        },
+        {
+          "id": "a1-3-57",
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 57,
+          "date": "2018-04-01",
+          "label": "Colleges · Maharashtra",
+          "raw": "4340",
+          "unit": "colleges"
+        },
+        {
+          "id": "a1-3-52",
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 52,
+          "date": "2018-04-01",
+          "label": "Colleges · Karnataka",
+          "raw": "3670",
+          "unit": "colleges"
+        },
+        {
+          "id": "a1-3-65",
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 65,
+          "date": "2018-04-01",
+          "label": "Colleges · Rajasthan",
+          "raw": "3156",
+          "unit": "colleges"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "year": [
+            "2018-19"
+          ],
+          "indicator": [
+            "Colleges"
+          ],
+          "geo": [
+            "Andhra Pradesh",
+            "Arunachal Pradesh",
+            "Assam",
+            "Bihar",
+            "Chhattisgarh",
+            "Goa",
+            "Gujarat",
+            "Haryana",
+            "Himachal Pradesh",
+            "Jharkhand",
+            "Karnataka",
+            "Kerala",
+            "Madhya Pradesh",
+            "Maharashtra",
+            "Manipur",
+            "Meghalaya",
+            "Mizoram",
+            "Nagaland",
+            "Odisha",
+            "Punjab",
+            "Rajasthan",
+            "Sikkim",
+            "Tamil Nadu",
+            "Telangana",
+            "Tripura",
+            "Uttar Pradesh",
+            "Uttarakhand",
+            "West Bengal"
+          ],
+          "unit": [
+            "colleges"
+          ]
+        },
+        "operation": "rank",
+        "method": "Python calculation",
+        "ms": 5.36,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 28,
+        "missing": []
+      }
+    },
+    {
+      "question": "Rank the bottom three states by university count in 2019-20.",
+      "category": "ranking",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 4,
+          "column": 10,
+          "label": "Universities · Goa",
+          "date": "2019-04-01",
+          "raw": "3"
+        },
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 4,
+          "column": 23,
+          "label": "Universities · Mizoram",
+          "date": "2019-04-01",
+          "raw": "3"
+        },
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 4,
+          "column": 32,
+          "label": "Universities · Tripura",
+          "date": "2019-04-01",
+          "raw": "4"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Lowest first among 28 reporting locations. Ties share a rank.\n1. Goa had 3 universities in 2019-20. [1]\n1. Mizoram had 3 universities in 2019-20. [2]\n3. Tripura had 4 universities in 2019-20. [3]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a1-4-10",
+          "file": "aishe-states-institutions.csv",
+          "row": 4,
+          "column": 10,
+          "date": "2019-04-01",
+          "label": "Universities · Goa",
+          "raw": "3",
+          "unit": "universities"
+        },
+        {
+          "id": "a1-4-23",
+          "file": "aishe-states-institutions.csv",
+          "row": 4,
+          "column": 23,
+          "date": "2019-04-01",
+          "label": "Universities · Mizoram",
+          "raw": "3",
+          "unit": "universities"
+        },
+        {
+          "id": "a1-4-32",
+          "file": "aishe-states-institutions.csv",
+          "row": 4,
+          "column": 32,
+          "date": "2019-04-01",
+          "label": "Universities · Tripura",
+          "raw": "4",
+          "unit": "universities"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "year": [
+            "2019-20"
+          ],
+          "indicator": [
+            "Universities"
+          ],
+          "geo": [
+            "Andhra Pradesh",
+            "Arunachal Pradesh",
+            "Assam",
+            "Bihar",
+            "Chhattisgarh",
+            "Goa",
+            "Gujarat",
+            "Haryana",
+            "Himachal Pradesh",
+            "Jharkhand",
+            "Karnataka",
+            "Kerala",
+            "Madhya Pradesh",
+            "Maharashtra",
+            "Manipur",
+            "Meghalaya",
+            "Mizoram",
+            "Nagaland",
+            "Odisha",
+            "Punjab",
+            "Rajasthan",
+            "Sikkim",
+            "Tamil Nadu",
+            "Telangana",
+            "Tripura",
+            "Uttar Pradesh",
+            "Uttarakhand",
+            "West Bengal"
+          ],
+          "unit": [
+            "universities"
+          ]
+        },
+        "operation": "rank",
+        "method": "Python calculation",
+        "ms": 5.08,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 28,
+        "missing": []
+      }
+    },
+    {
+      "question": "Show the percentage growth in colleges in Punjab from 2017-18 to 2020–21.",
+      "category": "percentage",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 2,
+          "column": 64,
+          "label": "Colleges · Punjab",
+          "date": "2017-04-01",
+          "raw": "1053"
+        },
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 5,
+          "column": 64,
+          "label": "Colleges · Punjab",
+          "date": "2020-04-01",
+          "raw": "1039"
+        }
+      ],
+      "expected_calculation": "Percentage change: -1.33%.",
+      "actual": "Punjab had 1053 colleges in 2017-18. [1]\nPunjab had 1039 colleges in 2020-21. [2]\nPercentage change: -1.33%.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a1-2-64",
+          "file": "aishe-states-institutions.csv",
+          "row": 2,
+          "column": 64,
+          "date": "2017-04-01",
+          "label": "Colleges · Punjab",
+          "raw": "1053",
+          "unit": "colleges"
+        },
+        {
+          "id": "a1-5-64",
+          "file": "aishe-states-institutions.csv",
+          "row": 5,
+          "column": 64,
+          "date": "2020-04-01",
+          "label": "Colleges · Punjab",
+          "raw": "1039",
+          "unit": "colleges"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "geo": [
+            "Punjab"
+          ],
+          "year": [
+            "2017-18",
+            "2020-21"
+          ],
+          "indicator": [
+            "Colleges"
+          ],
+          "unit": [
+            "colleges"
+          ]
+        },
+        "operation": "percent",
+        "method": "Local extraction",
+        "ms": 5.72,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "What was the percentage difference in GER between Gujarat and Odisha in 2018-19?",
+      "category": "ambiguous",
+      "expected": "clarify",
+      "expected_cells": [],
+      "expected_calculation": "",
+      "actual": "Do you want the absolute difference or the percentage change from the first value?",
+      "status": "clarify",
+      "correct": true,
+      "cited": [],
+      "citation_ok": null,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "reason": "ambiguous",
+        "ms": 5.27,
+        "llm_ms": 0,
+        "model": ""
+      }
+    },
+    {
+      "question": "How many colleges did Tripura have?",
+      "category": "ambiguous",
+      "expected": "clarify",
+      "expected_cells": [],
+      "expected_calculation": "",
+      "actual": "Please specify survey year.",
+      "status": "clarify",
+      "correct": true,
+      "cited": [],
+      "citation_ok": null,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "reason": "ambiguous",
+        "ms": 4.78,
+        "llm_ms": 0,
+        "model": ""
+      }
+    },
+    {
+      "question": "What are private university fees in Sikkim?",
+      "category": "outside",
+      "expected": "refused",
+      "expected_cells": [],
+      "expected_calculation": "",
+      "actual": "I could not find this information in the provided dataset.",
+      "status": "refused",
+      "correct": true,
+      "cited": [],
+      "citation_ok": null,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "reason": "unsupported",
+        "ms": 0.24,
+        "llm_ms": 0,
+        "model": ""
+      }
+    },
+    {
+      "question": "How many school buses did Odisha buy in 2020?",
+      "category": "outside",
+      "expected": "refused",
+      "expected_cells": [],
+      "expected_calculation": "",
+      "actual": "I could not find this information in the provided dataset.",
+      "status": "refused",
+      "correct": true,
+      "cited": [],
+      "citation_ok": null,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "reason": "unrecognized_terms",
+        "ms": 5.07,
+        "llm_ms": 0,
+        "model": ""
+      }
+    },
+    {
+      "question": "What was the GER of Delhi in 2024/25?",
+      "category": "missing",
+      "expected": "refused",
+      "expected_cells": [],
+      "expected_calculation": "",
+      "actual": "I could not find this information in the provided dataset.",
+      "status": "refused",
+      "correct": true,
+      "cited": [],
+      "citation_ok": null,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "reason": "missing_year",
+        "ms": 0.12,
+        "llm_ms": 0,
+        "model": ""
+      }
+    }
+  ]
+}

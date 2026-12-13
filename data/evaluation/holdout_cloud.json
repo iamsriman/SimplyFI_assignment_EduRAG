@@ -1,0 +1,229 @@
+[
+  {
+    "question": "By how many percentage points did Karnataka's GER exceed Bihar's during 2020/21?",
+    "category": "directed",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women and men · Karnataka",
+      "GER, All categories, women and men · Bihar"
+    ],
+    "dates": [
+      "2020-04-01"
+    ],
+    "unit": "percentage points"
+  },
+  {
+    "question": "In 2020/21, by how many pp did Bihar trail Karnataka on GER?",
+    "category": "directed",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women and men · Bihar",
+      "GER, All categories, women and men · Karnataka"
+    ],
+    "dates": [
+      "2020-04-01"
+    ],
+    "unit": "percentage points"
+  },
+  {
+    "question": "What percent higher was Karnataka’s GER than Bihar’s in 2020–21?",
+    "category": "relative",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women and men · Karnataka",
+      "GER, All categories, women and men · Bihar"
+    ],
+    "dates": [
+      "2020-04-01"
+    ],
+    "unit": "percentage points"
+  },
+  {
+    "question": "What percent lower was Bihar’s GER than Karnataka’s in 2020–21?",
+    "category": "relative",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women and men · Bihar",
+      "GER, All categories, women and men · Karnataka"
+    ],
+    "dates": [
+      "2020-04-01"
+    ],
+    "unit": "percentage points"
+  },
+  {
+    "question": "How many percentage points below the national average was Assam's gross enrollment rate in 2018-19?",
+    "category": "directed",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women and men · Assam",
+      "GER, All categories, women and men · All India"
+    ],
+    "dates": [
+      "2018-04-01"
+    ],
+    "unit": "percentage points"
+  },
+  {
+    "question": "In 2017–18 compare the GER of Rajasthan vs Punjab.",
+    "category": "comparison",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, All categories, women and men · Rajasthan",
+      "GER, All categories, women and men · Punjab"
+    ],
+    "dates": [
+      "2017-04-01"
+    ],
+    "unit": "percentage points"
+  },
+  {
+    "question": "Please find the count of male doctorate students in Odisha in AY 2018/19.",
+    "category": "fact",
+    "file": "aishe-states-enrolment.csv",
+    "columns": [
+      "Enrolment, Ph.D., men · Odisha"
+    ],
+    "dates": [
+      "2018-04-01"
+    ]
+  },
+  {
+    "question": "How many women professors were reported by Kerala for 2020/21?",
+    "category": "fact",
+    "file": "aishe-states-teachers.csv",
+    "columns": [
+      "Teachers, professors, women · Kerala"
+    ],
+    "dates": [
+      "2020-04-01"
+    ]
+  },
+  {
+    "question": "For 2019, give the PTR for regular students only in Karnataka.",
+    "category": "fact",
+    "file": "aishe-ptr.csv",
+    "columns": [
+      "Pupils per teacher, all institutions, regular only students · Karnataka"
+    ],
+    "dates": [
+      "2019-04-01"
+    ]
+  },
+  {
+    "question": "Scheduled Tribe female enrolments in Gujarat, 2020-2021?",
+    "category": "fact",
+    "file": "aishe-states-social.csv",
+    "columns": [
+      "Enrolment, Scheduled Tribes, women · Gujarat"
+    ],
+    "dates": [
+      "2020-04-01"
+    ]
+  },
+  {
+    "question": "Report the headline tally of teachers during 2017–18.",
+    "category": "fact",
+    "file": "aishe-headline.csv",
+    "columns": [
+      "Teachers"
+    ],
+    "dates": [
+      "2017-04-01"
+    ]
+  },
+  {
+    "question": "Show the annual count of universities reported for West Bengal over time.",
+    "category": "trend",
+    "file": "aishe-states-institutions.csv",
+    "columns": [
+      "Universities · West Bengal"
+    ],
+    "dates": [
+      "2017-04-01",
+      "2018-04-01",
+      "2019-04-01",
+      "2020-04-01",
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "Year by year, list the GER of SC women in Haryana.",
+    "category": "trend",
+    "file": "aishe-states-ger.csv",
+    "columns": [
+      "GER, Scheduled Castes, women · Haryana"
+    ],
+    "dates": [
+      "2017-04-01",
+      "2018-04-01",
+      "2019-04-01",
+      "2020-04-01",
+      "2021-04-01"
+    ]
+  },
+  {
+    "question": "Which four states reported the most colleges in 2018/19?",
+    "category": "ranking",
+    "file": "aishe-states-institutions.csv",
+    "columns": null,
+    "dates": [
+      "2018-04-01"
+    ],
+    "series": "Colleges",
+    "limit": 4,
+    "states_only": true
+  },
+  {
+    "question": "Rank the bottom three states by university count in 2019-20.",
+    "category": "ranking",
+    "file": "aishe-states-institutions.csv",
+    "columns": null,
+    "dates": [
+      "2019-04-01"
+    ],
+    "series": "Universities",
+    "limit": 3,
+    "bottom": true,
+    "states_only": true
+  },
+  {
+    "question": "Show the percentage growth in colleges in Punjab from 2017-18 to 2020–21.",
+    "category": "percentage",
+    "file": "aishe-states-institutions.csv",
+    "columns": [
+      "Colleges · Punjab"
+    ],
+    "dates": [
+      "2017-04-01",
+      "2020-04-01"
+    ]
+  },
+  {
+    "question": "What was the percentage difference in GER between Gujarat and Odisha in 2018-19?",
+    "category": "ambiguous",
+    "action": "clarify",
+    "focus": "percentage"
+  },
+  {
+    "question": "How many colleges did Tripura have?",
+    "category": "ambiguous",
+    "action": "clarify",
+    "focus": "year"
+  },
+  {
+    "question": "What are private university fees in Sikkim?",
+    "category": "outside",
+    "action": "refused"
+  },
+  {
+    "question": "How many school buses did Odisha buy in 2020?",
+    "category": "outside",
+    "action": "refused"
+  },
+  {
+    "question": "What was the GER of Delhi in 2024/25?",
+    "category": "missing",
+    "action": "refused"
+  }
+]

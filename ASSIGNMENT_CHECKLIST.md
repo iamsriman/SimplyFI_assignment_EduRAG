@@ -2,6 +2,23 @@
 
 Reviewed against the original one-page brief found locally as Assignment.pdf and all eight pages of EduRAG_Master_Prompt_AISHE_ChromaDB.pdf. The supplied filename differs from the one in the request. Scores are observed measurements. PASS indicates the feature or check was demonstrated within the stated scope.
 
+## Current assessment and deployment checks
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Brief steps 1–4, source handling, embeddings and vector store | PASS | Isolated Windows cold start, two pinned downloads, 13,784 vectors, two warm reruns in reports/cloud_startup.json |
+| Steps 5–7, retrieval and grounded generation | PASS | Chroma discovery for single facts and exhaustive dimensions for calculations. Both exact Tamil Nadu comparisons passed Groq verification. reports/assessment_ui.json |
+| Step 8, Streamlit | PASS | Five new Chrome captures, screenshots/assessment-home.png and assessment-1 through 4 |
+| Step 9, recorded chatbot checks | PASS | TEST_REPORT.md includes 12 fresh cases plus 4 live cases with expected, actual and grounding |
+| Groq direct extraction on Assam lookup | FAIL | Model response failed verification. The app showed the correct cited 26 universities as deterministic recovery |
+| Local unsupported refusal | PASS | Correct exact text and no provider call on tuition |
+| Automatic repair paths | PASS | Real empty startup, simulated invalid manifests and collections, file digest and atomic replacement tests |
+| Tests and comparisons | PASS | 111 tests in separate run. Initial concurrent PyTorch memory error retained in narrative. 17/17 original cases and 12/12 fresh questions |
+| Actual public Linux boot | NOT RUN | No remote deployment was performed. The owner must deploy these changes to the connected repository |
+| Submission links | NOT RUN | Provide public Streamlit URL, GitHub URL and Drive recording URL separately |
+
+The earlier experiment sections below preserve their original scope. The reviewed brief lists six deliverables. The package includes all six.
+
 ## Repair acceptance checks, 14 December 2026
 
 | Check | Status | Evidence |
@@ -52,7 +69,7 @@ All six deliverable groups are in the private package. The original data is in d
 | 14 Evaluation framework | PASS | data/evaluation/questions.json, all 100 local questions, independent raw-cell check and metrics |
 | 15 Comparisons | PASS | Matched modes and provider subsets in EVALUATION_REPORT.md. Four generated answers per common Advanced provider sample |
 | 16 Organization | PASS | Direct Python package structure. Shared HTTP adapter and callable Streamlit views avoid repeated code |
-| 17 QA | PASS | 96 Pytest cases, live probes, integrated browser tests and saved results |
+| 17 QA | PASS | 111 Pytest cases, live probes, integrated browser tests and saved results |
 | 18 Performance | PASS | Cached CPU models, bounded context, batches, optional rerank, explicit timeouts and reuse on startup |
 | 19 Documentation | PASS | README, docs, test and evaluation reports, reproducible commands and diagrams |
 | 20 Screenshots | PASS | Chat, factual answer, evidence, paraphrase, refusal, provider, manager, invalid file, upload, isolation, ingestion, dashboard and settings |

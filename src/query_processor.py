@@ -137,6 +137,28 @@ def phrase(pattern):
 
 def norm(s):
     s = fold(s)
+    s = re.sub(
+        r"\b(?:national|countrywide|all[- ]india) (?:average|figure|benchmark)\b",
+        "all india",
+        s,
+    )
+    s = re.sub(
+        r"\b(?:p\.?p\.?s?|pct\.? (?:pts?|points?)|percent(?:age)? pts?)\b|%\s*(?:pts?|points?)\b",
+        "percentage points",
+        s,
+    )
+    s = re.sub(r"\bpct\b|%", "percent", s)
+    s = re.sub(
+        r"\b(?:exceed(?:ed|s)?|surpass(?:ed|es)?|outstrip(?:ped|s)?|ahead of)\b",
+        "above",
+        s,
+    )
+    s = re.sub(r"\b(?:trail(?:ed|s)?|fall short of|fell short of|behind)\b", "below", s)
+    s = re.sub(r"\b(?:vis[- ]a[- ]vis|against|versus)\b", "vs", s)
+    s = re.sub(r"\b(?:compared (?:with|to)|in comparison (?:with|to))\b", "vs", s)
+    s = re.sub(r"\b(?:outpace[ds]?|outperform(?:ed|s)?)\b", "above", s)
+    s = re.sub(r"\b(?:lead|led) (?=\w)", "above ", s)
+    s = re.sub(r"\b(?:margin|spread|differential)\b", "gap", s)
     s = re.sub(r"\b(?:pupil|student)s?[- ](?:to[- ])?teachers? ratios\b", "ptr", s)
     # Normalize request framing and verb inflections only. Never drop
     # unknown modifiers merely because a nearby statistic was recognized.
@@ -217,6 +239,9 @@ def process(question, geos, previous=None):
     source = fold(question)
     if not source or len(source) > 400 or suspicious(source):
         return decline("unsafe")
+    source = re.sub(
+        r"^(?:(?:question|q)\s*#?\s*)?(?:\(\d{1,3}\)|\d{1,3}[.):])\s+", "", source
+    )
     try:
         unyear, years = dates(source)
     except ValueError:
@@ -275,12 +300,25 @@ def process(question, geos, previous=None):
         if years:
             return clarify("Which single survey year should I use?")
         years = [cat.years[0 if has("earliest|first available") else -1]]
-    compare = has(
-        "compare|comparing|comparison|compared|versus|vs|gap|difference|differ|higher than|more|less|fewer|by gender|gender wise|split|separately|breakdown"
+    # The subject can intervene between the comparative adjective and 'than'.
+    # Do not let the word 'higher' in 'higher education' trigger a comparison.
+    adjective = r"higher(?! education)|lower|larger|greater|smaller|more|less|fewer"
+    directional = has("above|below|minus|relative to") or (
+        has(adjective) and has("than|vs|how much|how many|percent|percentage")
+    )
+    points = has("percent(?:age)? points?")
+    compare = (
+        directional
+        or points
+        or has(
+            "compare|comparing|comparison|compared|versus|vs|gap|difference|differ|higher than|more|less|fewer|by gender|gender wise|split|separately|breakdown"
+        )
     )
     change = has(
         "change|changes|changed|increase|increased|decrease|decreased|grow|grew|growth|rise|fall|decline|declined"
     )
+    if change and has("from") and len(years) == 1:
+        compare = True
     pct = has("percent(?:age)?") or "%" in source
     trend = has(
         "trends?|year wise|year by year|annual|yearly|each (?:survey )?year|every (?:survey )?year|over time|evolved|all (?:five )?(?:survey )?years|over (?:the )?(?:five|past five) years|by year|time series|throughout|since"
@@ -412,8 +450,18 @@ def process(question, geos, previous=None):
         return clarify(
             "Do you mean the combined faculty rank reported by AISHE? Please specify the full rank."
         )
+    if compare or change:
+        q = re.sub(
+            phrase(
+                "above|below|minus|both|each|far|smaller|apart|benchmark|respectively"
+            ),
+            " ",
+            q,
+        )
+        if inds == ["GER"]:
+            q = re.sub(phrase("rates?|ratios?"), " ", q)
     if set(re.findall(r"\w+", q)) - NEUTRAL:
-        return decline()
+        return decline("unrecognized_terms")
     rewritten = False
     if previous and not inds and found:
         for k, v in previous.items():
@@ -427,13 +475,23 @@ def process(question, geos, previous=None):
     ind = found["indicator"][0]
     if any(not set(found[k]) <= cat.domains[ind, k] for k in FIELDS[3:] if k in found):
         return decline("unsupported_dimensions")
-    if has("percentage points?") and ind != "GER":
+    if points and cat.units[ind] != "%":
         return decline()
-    if pct and compare and not change and not has("percentage points?"):
+    if points and has("relative|percentage change|percent change"):
+        return clarify(
+            "Do you want a percentage-point gap or a relative percentage change?"
+        )
+    if pct and compare and not change and not points and not directional:
         return clarify(
             "Do you want the absolute difference or the percentage change from the first value?"
         )
-    if pct and not change and not (compare and len(years) == 2) and ind != "GER":
+    if (
+        pct
+        and not change
+        and not directional
+        and not (compare and len(years) == 2)
+        and ind != "GER"
+    ):
         return decline()
     if (
         has("either|or")
@@ -530,11 +588,49 @@ def process(question, geos, previous=None):
             return clarify("Which two groups, places or years should I compare?")
     if trend and axis != "year":
         return decline()
-    if change and axis != "year":
-        return decline()
-    if (change or pct and compare and not has("percentage points?")) and len(
-        years
-    ) != 2:
+    if directional or (change and axis != "year" and pct and has("from|relative to")):
+        if rank or trend or total or len(required[axis]) != 2:
+            return clarify("Which two values should I compare?")
+        # Locate the reference phrase independently of mention order. In
+        # 'above B was A' the first mention is the baseline, unlike 'A above B'.
+        relation = re.search(
+            phrase("above|below|minus|than|relative to|compared with|compared to|vs"),
+            original,
+        )
+        if axis == "year":
+            relation = re.search(
+                phrase(
+                    "above|below|minus|than|relative to|compared with|compared to|vs"
+                ),
+                source,
+            )
+            before = dates(source[: relation.start()])[1] if relation else years
+        else:
+            patterns = names if axis == "geo" else GROUPS[axis]
+            before = (
+                capture(original[: relation.start()], patterns)[1]
+                if relation
+                else required[axis]
+            )
+        if (relation and not before) or (
+            axis != "year"
+            and not relation
+            and has("from")
+            and change
+            and not capture(original.split("from", 1)[0], patterns)[1]
+        ):
+            required[axis] = required[axis][::-1]
+        operation = "relative" if pct and not points else "directed"
+        return Plan(
+            found,
+            required,
+            operation,
+            standalone=question,
+            axis=axis,
+            headline=headline,
+            social_total=social_total,
+        )
+    if change and (axis != "year" or len(years) != 2):
         return decline()
     if total and (
         axis not in ("geo", "gender", "level")
@@ -549,7 +645,7 @@ def process(question, geos, previous=None):
         operation = "trend"
     elif total:
         operation = "sum"
-    elif pct and (change or compare) and not has("percentage points?"):
+    elif pct and (change or compare) and not points:
         operation = "percent"
     elif change:
         operation = "change"
@@ -611,6 +707,17 @@ def calculate(rows, op):
             return ""
         raise ValueError("Expected two operands")
     x, y = values
+    if op in ("relative", "directed"):
+        delta = x - y
+        if op == "relative":
+            if not y:
+                raise ValueError("Zero baseline")
+            delta = (100 * delta / y).quantize(Decimal(".01"), rounding=ROUND_HALF_UP)
+            unit = "%"
+        title = "Relative difference" if op == "relative" else "Difference"
+        direction = "above" if x > y else "below" if x < y else "equal to"
+        gap = f"{abs(delta)}{'' if unit == '%' else ' '}{unit}"
+        return f"{title}: {gap}. {a[axis]} was {direction} {rows[1][axis]}."
     if op in ("change", "percent"):
         if axis != "year" or rows[0]["year"] >= rows[1]["year"]:
             raise ValueError("Invalid direction")

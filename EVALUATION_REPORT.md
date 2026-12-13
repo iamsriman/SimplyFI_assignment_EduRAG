@@ -1,4 +1,37 @@
-# Evaluation report
+# Assessment evaluation
+
+All new offline cases ran through the application using Local extractive. The first 21-case set caught two relative-percentage errors despite correct citations. The parser had treated “what percent higher” and “what percent lower” as absolute gaps when the subject separated the adjective from “than”. Both displayed 20.08 percentage points. The reference answers were 126.45% above and 55.84% below respectively. After repair that set became a regression. The next 12 cases were independently specified using fresh wording after a new code freeze. Both sets cover all seven sources. The subsequent reranker batch reduction affects execution memory. The saved hashes describe the application as tested at each first pass. The suites were authored and checked programmatically without external human adjudication.
+
+[First code hashes](reports/cloud_freeze.json) · [Final code hashes](reports/direction_freeze.json) · [Live results](TEST_REPORT.md)
+
+| Run or category | Correct | False refusals / answerable | Unsupported answers | Accurate / cited |
+|---|---|---|---|---|
+| [holdout_cloud](reports/holdout_cloud.json) | 19/21 (90.5%) | 0/16 | 2 | 16/16 |
+| ↳ ambiguous | 2/2 (100.0%) | — | 0 | — |
+| ↳ comparison | 1/1 (100.0%) | 0/1 | 0 | 1/1 |
+| ↳ directed | 3/3 (100.0%) | 0/3 | 0 | 3/3 |
+| ↳ fact | 5/5 (100.0%) | 0/5 | 0 | 5/5 |
+| ↳ missing | 1/1 (100.0%) | — | 0 | — |
+| ↳ outside | 2/2 (100.0%) | — | 0 | — |
+| ↳ percentage | 1/1 (100.0%) | 0/1 | 0 | 1/1 |
+| ↳ ranking | 2/2 (100.0%) | 0/2 | 0 | 2/2 |
+| ↳ relative | 0/2 (0.0%) | 0/2 | 2 | 2/2 |
+| ↳ trend | 2/2 (100.0%) | 0/2 | 0 | 2/2 |
+| [holdout_cloud_replay](reports/holdout_cloud_replay.json) | 21/21 (100.0%) | 0/16 | 0 | 16/16 |
+| [holdout_direction](reports/holdout_direction.json) | 12/12 (100.0%) | 0/10 | 0 | 10/10 |
+| ↳ ambiguous | 1/1 (100.0%) | — | 0 | — |
+| ↳ directed | 3/3 (100.0%) | 0/3 | 0 | 3/3 |
+| ↳ fact | 3/3 (100.0%) | 0/3 | 0 | 3/3 |
+| ↳ outside | 1/1 (100.0%) | — | 0 | — |
+| ↳ ranking | 1/1 (100.0%) | 0/1 | 0 | 1/1 |
+| ↳ relative | 2/2 (100.0%) | 0/2 | 0 | 2/2 |
+| ↳ trend | 1/1 (100.0%) | 0/1 | 0 | 1/1 |
+| [browser17](reports/browser17.json) | 17/17 (100.0%) | 0/17 | 0 | 17/17 |
+| [holdout_replay](reports/holdout_replay.json) | 59/59 (100.0%) | 0/42 | 0 | 42/42 |
+| [holdout_final_replay](reports/holdout_final_replay.json) | 46/46 (100.0%) | 0/32 | 0 | 32/32 |
+| [holdout_confirm_replay](reports/holdout_confirm_replay.json) | 44/44 (100.0%) | 0/31 | 0 | 31/31 |
+
+## Earlier evaluation history
 
 ## AISHE generalization review · 14 December 2026
 

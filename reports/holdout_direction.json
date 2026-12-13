@@ -1,0 +1,991 @@
+{
+  "timestamp": "2026-12-13T22:48:44.900351+00:00",
+  "questions_sha256": "13823f76747080b64a32fca7a887c356df62ed1e0ae6543ba16886ba2c52c1e0",
+  "provider": "Local extractive",
+  "total": {
+    "n": 12,
+    "correct": 12,
+    "answerable": 10,
+    "false_refusals": 0,
+    "unsupported_answers": 0,
+    "accurate_citations": 10,
+    "cited_answers": 10
+  },
+  "groups": {
+    "ambiguous": {
+      "n": 1,
+      "correct": 1,
+      "answerable": 0,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 0,
+      "cited_answers": 0
+    },
+    "directed": {
+      "n": 3,
+      "correct": 3,
+      "answerable": 3,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 3,
+      "cited_answers": 3
+    },
+    "fact": {
+      "n": 3,
+      "correct": 3,
+      "answerable": 3,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 3,
+      "cited_answers": 3
+    },
+    "outside": {
+      "n": 1,
+      "correct": 1,
+      "answerable": 0,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 0,
+      "cited_answers": 0
+    },
+    "ranking": {
+      "n": 1,
+      "correct": 1,
+      "answerable": 1,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 1,
+      "cited_answers": 1
+    },
+    "relative": {
+      "n": 2,
+      "correct": 2,
+      "answerable": 2,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 2,
+      "cited_answers": 2
+    },
+    "trend": {
+      "n": 1,
+      "correct": 1,
+      "answerable": 1,
+      "false_refusals": 0,
+      "unsupported_answers": 0,
+      "accurate_citations": 1,
+      "cited_answers": 1
+    }
+  },
+  "cases": [
+    {
+      "question": "By what percentage was the women's gross enrolment ratio higher in Delhi than in Assam in 2019/20?",
+      "category": "relative",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 76,
+          "label": "GER, All categories, women · Delhi",
+          "date": "2019-04-01",
+          "raw": "50.18"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 34,
+          "label": "GER, All categories, women · Assam",
+          "date": "2019-04-01",
+          "raw": "17.42"
+        }
+      ],
+      "expected_calculation": "Relative difference: 188.06%. Delhi was above Assam.",
+      "actual": "Delhi · 2019-20 — Gross enrolment ratio (women) was 50.18%. [1]\nAssam · 2019-20 — Gross enrolment ratio (women) was 17.42%. [2]\nRelative difference: 188.06%. Delhi was above Assam.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-4-76",
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 76,
+          "date": "2019-04-01",
+          "label": "GER, All categories, women · Delhi",
+          "raw": "50.18",
+          "unit": "%"
+        },
+        {
+          "id": "a2-4-34",
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 34,
+          "date": "2019-04-01",
+          "label": "GER, All categories, women · Assam",
+          "raw": "17.42",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Delhi",
+            "Assam"
+          ],
+          "year": [
+            "2019-20"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "relative",
+        "method": "Local extraction",
+        "ms": 6.52,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "For 2019-20, how much lower in percent was female GER in Assam than in Delhi?",
+      "category": "relative",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 34,
+          "label": "GER, All categories, women · Assam",
+          "date": "2019-04-01",
+          "raw": "17.42"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 76,
+          "label": "GER, All categories, women · Delhi",
+          "date": "2019-04-01",
+          "raw": "50.18"
+        }
+      ],
+      "expected_calculation": "Relative difference: 65.28%. Assam was below Delhi.",
+      "actual": "Assam · 2019-20 — Gross enrolment ratio (women) was 17.42%. [1]\nDelhi · 2019-20 — Gross enrolment ratio (women) was 50.18%. [2]\nRelative difference: 65.28%. Assam was below Delhi.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-4-34",
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 34,
+          "date": "2019-04-01",
+          "label": "GER, All categories, women · Assam",
+          "raw": "17.42",
+          "unit": "%"
+        },
+        {
+          "id": "a2-4-76",
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 76,
+          "date": "2019-04-01",
+          "label": "GER, All categories, women · Delhi",
+          "raw": "50.18",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Assam",
+            "Delhi"
+          ],
+          "year": [
+            "2019-20"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "relative",
+        "method": "Local extraction",
+        "ms": 5.82,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "In 2019, how far above Assam was Delhi for female GER in percentage points?",
+      "category": "directed",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 76,
+          "label": "GER, All categories, women · Delhi",
+          "date": "2019-04-01",
+          "raw": "50.18"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 34,
+          "label": "GER, All categories, women · Assam",
+          "date": "2019-04-01",
+          "raw": "17.42"
+        }
+      ],
+      "expected_calculation": "Difference: 32.76 percentage points. Delhi was above Assam.",
+      "actual": "Delhi · 2019-20 — Gross enrolment ratio (women) was 50.18%. [1]\nAssam · 2019-20 — Gross enrolment ratio (women) was 17.42%. [2]\nDifference: 32.76 percentage points. Delhi was above Assam.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-4-76",
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 76,
+          "date": "2019-04-01",
+          "label": "GER, All categories, women · Delhi",
+          "raw": "50.18",
+          "unit": "%"
+        },
+        {
+          "id": "a2-4-34",
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 34,
+          "date": "2019-04-01",
+          "label": "GER, All categories, women · Assam",
+          "raw": "17.42",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Delhi",
+            "Assam"
+          ],
+          "year": [
+            "2019-20"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "directed",
+        "method": "Local extraction",
+        "ms": 5.66,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "Women's GER: Assam minus Delhi, 2019–20.",
+      "category": "directed",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 34,
+          "label": "GER, All categories, women · Assam",
+          "date": "2019-04-01",
+          "raw": "17.42"
+        },
+        {
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 76,
+          "label": "GER, All categories, women · Delhi",
+          "date": "2019-04-01",
+          "raw": "50.18"
+        }
+      ],
+      "expected_calculation": "Difference: 32.76 percentage points. Assam was below Delhi.",
+      "actual": "Assam · 2019-20 — Gross enrolment ratio (women) was 17.42%. [1]\nDelhi · 2019-20 — Gross enrolment ratio (women) was 50.18%. [2]\nDifference: 32.76 percentage points. Assam was below Delhi.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a2-4-34",
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 34,
+          "date": "2019-04-01",
+          "label": "GER, All categories, women · Assam",
+          "raw": "17.42",
+          "unit": "%"
+        },
+        {
+          "id": "a2-4-76",
+          "file": "aishe-states-ger.csv",
+          "row": 4,
+          "column": 76,
+          "date": "2019-04-01",
+          "label": "GER, All categories, women · Delhi",
+          "raw": "50.18",
+          "unit": "%"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women"
+          ],
+          "social": [
+            "All categories"
+          ],
+          "geo": [
+            "Assam",
+            "Delhi"
+          ],
+          "year": [
+            "2019-20"
+          ],
+          "indicator": [
+            "GER"
+          ],
+          "unit": [
+            "%"
+          ]
+        },
+        "operation": "directed",
+        "method": "Local extraction",
+        "ms": 5.24,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "University tally from the national headline figures in 2020/21?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-headline.csv",
+          "row": 5,
+          "column": 2,
+          "label": "Universities",
+          "date": "2020-04-01",
+          "raw": "1113"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "All India had 1113 universities in 2020-21. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a6-5-2",
+          "file": "aishe-headline.csv",
+          "row": 5,
+          "column": 2,
+          "date": "2020-04-01",
+          "label": "Universities",
+          "raw": "1113",
+          "unit": "universities"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "geo": [
+            "All India"
+          ],
+          "year": [
+            "2020-21"
+          ],
+          "indicator": [
+            "Universities"
+          ],
+          "unit": [
+            "universities"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 110.91,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      }
+    },
+    {
+      "question": "List men studying at PhD level in Manipur year by year.",
+      "category": "trend",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 2,
+          "column": 597,
+          "label": "Enrolment, Ph.D., men · Manipur",
+          "date": "2017-04-01",
+          "raw": "332"
+        },
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 3,
+          "column": 597,
+          "label": "Enrolment, Ph.D., men · Manipur",
+          "date": "2018-04-01",
+          "raw": "601"
+        },
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 4,
+          "column": 597,
+          "label": "Enrolment, Ph.D., men · Manipur",
+          "date": "2019-04-01",
+          "raw": "538"
+        },
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 5,
+          "column": 597,
+          "label": "Enrolment, Ph.D., men · Manipur",
+          "date": "2020-04-01",
+          "raw": "624"
+        },
+        {
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 597,
+          "label": "Enrolment, Ph.D., men · Manipur",
+          "date": "2021-04-01",
+          "raw": "725"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Manipur reported an estimated 332 enrolments (Ph.D., men) in 2017-18. [1]\nManipur reported an estimated 601 enrolments (Ph.D., men) in 2018-19. [2]\nManipur reported an estimated 538 enrolments (Ph.D., men) in 2019-20. [3]\nManipur reported an estimated 624 enrolments (Ph.D., men) in 2020-21. [4]\nManipur reported an estimated 725 enrolments (Ph.D., men) in 2021-22. [5]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a0-2-597",
+          "file": "aishe-states-enrolment.csv",
+          "row": 2,
+          "column": 597,
+          "date": "2017-04-01",
+          "label": "Enrolment, Ph.D., men · Manipur",
+          "raw": "332",
+          "unit": "enrolments"
+        },
+        {
+          "id": "a0-3-597",
+          "file": "aishe-states-enrolment.csv",
+          "row": 3,
+          "column": 597,
+          "date": "2018-04-01",
+          "label": "Enrolment, Ph.D., men · Manipur",
+          "raw": "601",
+          "unit": "enrolments"
+        },
+        {
+          "id": "a0-4-597",
+          "file": "aishe-states-enrolment.csv",
+          "row": 4,
+          "column": 597,
+          "date": "2019-04-01",
+          "label": "Enrolment, Ph.D., men · Manipur",
+          "raw": "538",
+          "unit": "enrolments"
+        },
+        {
+          "id": "a0-5-597",
+          "file": "aishe-states-enrolment.csv",
+          "row": 5,
+          "column": 597,
+          "date": "2020-04-01",
+          "label": "Enrolment, Ph.D., men · Manipur",
+          "raw": "624",
+          "unit": "enrolments"
+        },
+        {
+          "id": "a0-6-597",
+          "file": "aishe-states-enrolment.csv",
+          "row": 6,
+          "column": 597,
+          "date": "2021-04-01",
+          "label": "Enrolment, Ph.D., men · Manipur",
+          "raw": "725",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "level": [
+            "Ph.D."
+          ],
+          "gender": [
+            "men"
+          ],
+          "geo": [
+            "Manipur"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "year": [
+            "2017-18",
+            "2018-19",
+            "2019-20",
+            "2020-21",
+            "2021-22"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "trend",
+        "method": "Python calculation",
+        "ms": 9.29,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 5,
+        "missing": []
+      }
+    },
+    {
+      "question": "Provide the PTR in Jharkhand in 2017 for universities and colleges.",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-ptr.csv",
+          "row": 2,
+          "column": 93,
+          "label": "Pupils per teacher, universities and colleges, regular and distance students · Jharkhand",
+          "date": "2017-04-01",
+          "raw": "77"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Jharkhand · 2017-18 — Pupil-teacher ratio (universities and colleges, regular and distance students) was 77 pupils per teacher. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a4-2-93",
+          "file": "aishe-ptr.csv",
+          "row": 2,
+          "column": 93,
+          "date": "2017-04-01",
+          "label": "Pupils per teacher, universities and colleges, regular and distance students · Jharkhand",
+          "raw": "77",
+          "unit": "pupils per teacher"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "scope": [
+            "universities and colleges"
+          ],
+          "attendance": [
+            "regular and distance students"
+          ],
+          "geo": [
+            "Jharkhand"
+          ],
+          "year": [
+            "2017-18"
+          ],
+          "indicator": [
+            "PTR"
+          ],
+          "unit": [
+            "pupils per teacher"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 172.63,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      }
+    },
+    {
+      "question": "How many SC men enrolled in Rajasthan in 2018/19?",
+      "category": "fact",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-social.csv",
+          "row": 3,
+          "column": 354,
+          "label": "Enrolment, Scheduled Castes, men · Rajasthan",
+          "date": "2018-04-01",
+          "raw": "180245"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Rajasthan reported an estimated 180245 enrolments (men, Scheduled Castes) in 2018-19. [1]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a5-3-354",
+          "file": "aishe-states-social.csv",
+          "row": 3,
+          "column": 354,
+          "date": "2018-04-01",
+          "label": "Enrolment, Scheduled Castes, men · Rajasthan",
+          "raw": "180245",
+          "unit": "enrolments"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "men"
+          ],
+          "social": [
+            "Scheduled Castes"
+          ],
+          "geo": [
+            "Rajasthan"
+          ],
+          "year": [
+            "2018-19"
+          ],
+          "indicator": [
+            "Enrolment"
+          ],
+          "unit": [
+            "enrolments"
+          ]
+        },
+        "operation": "",
+        "method": "Local extraction",
+        "ms": 163.28,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 1,
+        "missing": []
+      }
+    },
+    {
+      "question": "Give the top 4 states by count of professors in 2020-21.",
+      "category": "ranking",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-teachers.csv",
+          "row": 5,
+          "column": 338,
+          "label": "Teachers, professors, women and men · Karnataka",
+          "date": "2020-04-01",
+          "raw": "18150"
+        },
+        {
+          "file": "aishe-states-teachers.csv",
+          "row": 5,
+          "column": 653,
+          "label": "Teachers, professors, women and men · Tamil Nadu",
+          "date": "2020-04-01",
+          "raw": "17906"
+        },
+        {
+          "file": "aishe-states-teachers.csv",
+          "row": 5,
+          "column": 716,
+          "label": "Teachers, professors, women and men · Uttar Pradesh",
+          "date": "2020-04-01",
+          "raw": "15608"
+        },
+        {
+          "file": "aishe-states-teachers.csv",
+          "row": 5,
+          "column": 443,
+          "label": "Teachers, professors, women and men · Maharashtra",
+          "date": "2020-04-01",
+          "raw": "15342"
+        }
+      ],
+      "expected_calculation": "",
+      "actual": "Highest first among 28 reporting locations. Ties share a rank.\n1. Karnataka reported 18150 teachers (professors) in 2020-21. [1]\n2. Tamil Nadu reported 17906 teachers (professors) in 2020-21. [2]\n3. Uttar Pradesh reported 15608 teachers (professors) in 2020-21. [3]\n4. Maharashtra reported 15342 teachers (professors) in 2020-21. [4]",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a3-5-338",
+          "file": "aishe-states-teachers.csv",
+          "row": 5,
+          "column": 338,
+          "date": "2020-04-01",
+          "label": "Teachers, professors, women and men · Karnataka",
+          "raw": "18150",
+          "unit": "teachers"
+        },
+        {
+          "id": "a3-5-653",
+          "file": "aishe-states-teachers.csv",
+          "row": 5,
+          "column": 653,
+          "date": "2020-04-01",
+          "label": "Teachers, professors, women and men · Tamil Nadu",
+          "raw": "17906",
+          "unit": "teachers"
+        },
+        {
+          "id": "a3-5-716",
+          "file": "aishe-states-teachers.csv",
+          "row": 5,
+          "column": 716,
+          "date": "2020-04-01",
+          "label": "Teachers, professors, women and men · Uttar Pradesh",
+          "raw": "15608",
+          "unit": "teachers"
+        },
+        {
+          "id": "a3-5-443",
+          "file": "aishe-states-teachers.csv",
+          "row": 5,
+          "column": 443,
+          "date": "2020-04-01",
+          "label": "Teachers, professors, women and men · Maharashtra",
+          "raw": "15342",
+          "unit": "teachers"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "gender": [
+            "women and men"
+          ],
+          "rank": [
+            "professors"
+          ],
+          "year": [
+            "2020-21"
+          ],
+          "indicator": [
+            "Teachers"
+          ],
+          "geo": [
+            "Andhra Pradesh",
+            "Arunachal Pradesh",
+            "Assam",
+            "Bihar",
+            "Chhattisgarh",
+            "Goa",
+            "Gujarat",
+            "Haryana",
+            "Himachal Pradesh",
+            "Jharkhand",
+            "Karnataka",
+            "Kerala",
+            "Madhya Pradesh",
+            "Maharashtra",
+            "Manipur",
+            "Meghalaya",
+            "Mizoram",
+            "Nagaland",
+            "Odisha",
+            "Punjab",
+            "Rajasthan",
+            "Sikkim",
+            "Tamil Nadu",
+            "Telangana",
+            "Tripura",
+            "Uttar Pradesh",
+            "Uttarakhand",
+            "West Bengal"
+          ],
+          "unit": [
+            "teachers"
+          ]
+        },
+        "operation": "rank",
+        "method": "Python calculation",
+        "ms": 7.44,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 28,
+        "missing": []
+      }
+    },
+    {
+      "question": "How many more universities did Maharashtra have than Kerala during 2018-19?",
+      "category": "directed",
+      "expected": "supported",
+      "expected_cells": [
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 20,
+          "label": "Universities · Maharashtra",
+          "date": "2018-04-01",
+          "raw": "62"
+        },
+        {
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 17,
+          "label": "Universities · Kerala",
+          "date": "2018-04-01",
+          "raw": "23"
+        }
+      ],
+      "expected_calculation": "Difference: 39 universities. Maharashtra was above Kerala.",
+      "actual": "Maharashtra had 62 universities in 2018-19. [1]\nKerala had 23 universities in 2018-19. [2]\nDifference: 39 universities. Maharashtra was above Kerala.",
+      "status": "supported",
+      "correct": true,
+      "cited": [
+        {
+          "id": "a1-3-20",
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 20,
+          "date": "2018-04-01",
+          "label": "Universities · Maharashtra",
+          "raw": "62",
+          "unit": "universities"
+        },
+        {
+          "id": "a1-3-17",
+          "file": "aishe-states-institutions.csv",
+          "row": 3,
+          "column": 17,
+          "date": "2018-04-01",
+          "label": "Universities · Kerala",
+          "raw": "23",
+          "unit": "universities"
+        }
+      ],
+      "citation_ok": true,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "required": {
+          "geo": [
+            "Maharashtra",
+            "Kerala"
+          ],
+          "year": [
+            "2018-19"
+          ],
+          "indicator": [
+            "Universities"
+          ],
+          "unit": [
+            "universities"
+          ]
+        },
+        "operation": "directed",
+        "method": "Local extraction",
+        "ms": 7.47,
+        "llm_ms": 0,
+        "model": "",
+        "matched": 2,
+        "missing": []
+      }
+    },
+    {
+      "question": "How many universities were reported in 2018-19?",
+      "category": "ambiguous",
+      "expected": "clarify",
+      "expected_cells": [],
+      "expected_calculation": "",
+      "actual": "Please specify state or All India.",
+      "status": "clarify",
+      "correct": true,
+      "cited": [],
+      "citation_ok": null,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "reason": "ambiguous",
+        "ms": 4.63,
+        "llm_ms": 0,
+        "model": ""
+      }
+    },
+    {
+      "question": "Did hostel charges rise across Rajasthan in 2018/19?",
+      "category": "outside",
+      "expected": "refused",
+      "expected_cells": [],
+      "expected_calculation": "",
+      "actual": "I could not find this information in the provided dataset.",
+      "status": "refused",
+      "correct": true,
+      "cited": [],
+      "citation_ok": null,
+      "false_refusal": false,
+      "unsupported_answer": false,
+      "trace": {
+        "reason": "unrecognized_terms",
+        "ms": 5.4,
+        "llm_ms": 0,
+        "model": ""
+      }
+    }
+  ]
+}

@@ -26,7 +26,7 @@ def payload(question, rows):
     return json.dumps(
         dict(
             question=question,
-            record_type="statistics (only if relevant, copy full evidence text including geography, year and punctuation)"
+            record_type="statistics (extract every relevant source in context order, even for comparisons. The app calculates differences. In answer, concatenate the exact evidence strings with one space, no calculations, prefixes, citation markers or commentary.)"
             if rows and rows[0]["dataset"] == "aishe"
             else "upload",
             context=[dict(id=r["id"], text=r["text"]) for r in rows],

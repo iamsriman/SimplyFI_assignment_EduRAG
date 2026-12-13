@@ -19,6 +19,7 @@ def pack():
         "app.py",
         "requirements.txt",
         "models.json",
+        "model_files.json",
         "run_windows.bat",
         "README.md",
         "PROGRESS.md",
@@ -30,6 +31,9 @@ def pack():
         "data/evaluation/holdout.json",
         "data/evaluation/holdout_final.json",
         "data/evaluation/holdout_confirm.json",
+        "data/evaluation/holdout_cloud.json",
+        "data/evaluation/holdout_direction.json",
+        "data/evaluation/comparatives.json",
         "reports/pytest.xml",
     ]
     names += ["data/raw/" + n for n in FILES]
@@ -37,6 +41,17 @@ def pack():
         "reports/" + n + ".json"
         for n in (
             "browser17_before",
+            "comparison_before",
+            "comparison_before_ui",
+            "comparatives",
+            "cloud_startup",
+            "cloud_freeze",
+            "direction_freeze",
+            "holdout_cloud",
+            "holdout_cloud_replay",
+            "holdout_direction",
+            "holdout_confirm_replay",
+            "assessment_ui",
             "browser17",
             "holdout",
             "holdout_final",
@@ -63,11 +78,12 @@ def pack():
         "screenshots/" + r["view"] + ".png" for r in read(ROOT / "reports/ui.json")
     ]
     names += [f"screenshots/review-{case}.png" for case in (0, 15, 17)]
+    names += [f"screenshots/assessment-{case}.png" for case in ("home", 1, 2, 3, 4)]
     for pattern in ["src/**/*.py", "scripts/*.py", "tests/*.py", "docs/*.md"]:
         names.extend(x.relative_to(ROOT).as_posix() for x in ROOT.glob(pattern))
     assert (
         len(set(names)) == len(names)
-        and len([n for n in names if n.startswith("screenshots/")]) == 16
+        and len([n for n in names if n.startswith("screenshots/")]) == 21
     )
     secrets = [
         value.encode()

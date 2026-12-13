@@ -49,6 +49,14 @@ def run(search, suite):
 if __name__ == "__main__":
     search = Search()
     for suite in sys.argv[1:] or ["browser17"]:
-        if suite not in ("browser17", "holdout", "holdout_final", "holdout_confirm"):
+        if suite not in (
+            "holdout_direction",
+            "browser17",
+            "holdout",
+            "holdout_final",
+            "holdout_confirm",
+            "holdout_cloud",
+            "comparatives",
+        ):
             raise ValueError("Unknown suite")
         run(search, suite)

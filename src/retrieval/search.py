@@ -94,7 +94,7 @@ class Search:
             with LOCK:
                 scores = model(CROSS).predict(
                     [(expanded, self.by_id[k]["text"]) for k in ids],
-                    batch_size=16,
+                    batch_size=4,
                     show_progress_bar=False,
                 )
             for k, s in zip(ids, scores):

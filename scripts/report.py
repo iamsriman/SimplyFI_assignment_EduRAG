@@ -1,6 +1,6 @@
 """Build human-readable tables from saved measurements without asking a provider."""
 
-from scripts import review_report
+from scripts import assessment_report, review_report
 from scripts.evaluate import COMPARE
 from src.config import REPORT, ROOT, read
 from src.evaluation.metrics import summary
@@ -67,7 +67,10 @@ These requests deliberately supply one Kerala college record even for an unrelat
 - [Local experiment](reports/local.json) contains all 300 retrieval and extraction cases. These did not call hosted models.
 """
     (ROOT / "TEST_REPORT.md").write_text(
-        review_report.tests() + text.split("\n", 2)[2], encoding="utf8"
+        assessment_report.tests()
+        + review_report.tests().split("\n", 2)[2]
+        + text.split("\n", 2)[2],
+        encoding="utf8",
     )
     text = """# Evaluation report
 
@@ -167,7 +170,10 @@ Hybrid lost recall on these short, repetitive series. Several category variants 
 - Timings use the positive recorded values for each stage, with NumPy percentiles. [Local JSON](reports/local.json) and [hosted JSON](reports/hosted.json) preserve all per-case records and Precision@1/3/5/10.
 """
     (ROOT / "EVALUATION_REPORT.md").write_text(
-        review_report.evaluation() + text.split("\n", 2)[2], encoding="utf8"
+        assessment_report.evaluation()
+        + review_report.evaluation().split("\n", 2)[2]
+        + text.split("\n", 2)[2],
+        encoding="utf8",
     )
 
 

@@ -141,6 +141,19 @@ def assess(case, out):
                     if Decimal(x["raw"]) == Decimal(g["raw"])
                 )
                 visible &= line.startswith(f"{rank}. ")
+        if case["category"] in ("directed", "relative"):
+            a, b = (Decimal(g["raw"]) for g in gold)
+            x, y = (g["label"].split(" · ")[-1] for g in gold)
+            direction = "above" if a > b else "below" if a < b else "equal to"
+            if case["category"] == "relative":
+                p = abs((a / b - 1) * 100).quantize(
+                    Decimal(".01"), rounding=ROUND_HALF_UP
+                )
+                calc = f"Relative difference: {p}%."
+            else:
+                calc = f"Difference: {abs(a - b)} {case['unit']}."
+            calc += f" {x} was {direction} {y}."
+            visible &= answer.endswith(calc)
         if case["category"] in ("comparison", "percentage", "change", "sum"):
             a, b = (Decimal(g["raw"]) for g in gold)
             if case["category"] == "percentage":

@@ -39,3 +39,7 @@ EduRAG is a single-user Windows application. Streamlit renders five views in one
 | reports | Saved measurements, diagnostics, browser checks and test XML |
 
 The evaluator independently reads specified series and dates from the raw files. The dashboard reads saved runs. Neither evaluation labels nor web pages are included in answer-time retrieval.
+
+## Automatic startup
+
+Streamlit calls src/startup.py before resolving a view. A shared cache keys validation on the source, model and index file metadata. The process lock serializes repairs. scripts/models.py streams pinned assets to temporary files and replaces each target only after a SHA-256 match. Transformers opens those verified paths locally. No process-wide Hugging Face offline setting is required. Missing or invalid generations use the same build function as scripts/ingest.py. A valid manifest and live collection count allow reuse. The reranker loads on the first eligible Advanced query. Inference uses two CPU threads and embedding batches of 32. Linux x86-64 installations select the CPU wheel. No private upload is reconstructed from the AISHE files.

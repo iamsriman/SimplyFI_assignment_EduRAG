@@ -2,7 +2,6 @@ import json
 import uuid
 
 import pandas as pd
-import plotly.express as px
 import streamlit as st
 
 from src.config import CROSS, MODEL, RAW, REPORT, SOURCE, read
@@ -68,6 +67,8 @@ def display(out):
             )
         if out.get("reason") == "missing_evidence":
             st.caption("No complete matching source records.")
+        if out.get("reason") == "unrecognized_terms":
+            st.caption("Could not interpret all the requested terms.")
         if out["model"]:
             details.insert(0, out["model"])
         if out["tokens"]:
@@ -333,6 +334,7 @@ def monitor(ns, info, index):
 
 
 def dashboard(ns, info, index):
+    import plotly.express as px
     title(
         "Evaluation Dashboard",
         "AISHE benchmark  /  Historical runs only  /  Local extraction and hosted samples shown separately",
